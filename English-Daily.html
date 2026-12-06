@@ -357,7 +357,7 @@ const BGS=['#0F0F12','#000000','#14213D','#1B2A1F','#FFFFFF','#F6F0E4'],INKS=['#
 const sw=(a,l)=>l.map(c=>`<button data-a="${a}" data-c="${c}" aria-label="${c}" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:${c};border:2px solid var(--mut)"></button>`).join('');
 
 /* ===== Google Drive sync (appDataFolder) ===== */
-const GID=()=>localStorage.getItem('enggid')||'',GAPI='https://www.googleapis.com';
+const GID=()=>localStorage.getItem('enggid')||'510338170674-ifcu4vk5hq0brh1k8s0ks0hpfvataee6.apps.googleusercontent.com',GAPI='https://www.googleapis.com';
 let gTok=null,gExp=0,gFile=null,gT=0,GS='';
 function loadGsi(){return new Promise((ok,no)=>{if(window.google&&google.accounts&&google.accounts.oauth2)return ok();const e=document.createElement('script');e.src='https://accounts.google.com/gsi/client';e.onload=ok;e.onerror=()=>no(new Error('Нет доступа к Google. Проверь интернет.'));document.head.appendChild(e)})}
 function gAuth(silent){return loadGsi().then(()=>new Promise((res,rej)=>{const c=google.accounts.oauth2.initTokenClient({client_id:GID(),scope:GAPI+'/auth/drive.appdata',prompt:silent?'none':'',callback:x=>{if(x.access_token){gTok=x.access_token;gExp=Date.now()+(x.expires_in-90)*1000;try{localStorage.setItem('enggon','1')}catch(e){}res()}else rej(new Error(x.error||'Вход не выполнен'))},error_callback:x=>rej(new Error(x.type||'Вход не выполнен'))});c.requestAccessToken()}))}
@@ -395,7 +395,7 @@ function cfgView(){const c=CFG(),p=c.provider||'gemini',th=TH();
  <label class="mut">Цвет фона<input id="tb" type="color" value="${esc(th.bg||'#0F0F12')}"></label><div class="row" style="flex-wrap:wrap;justify-content:flex-start;gap:10px">${sw('setbg',BGS)}</div>
  <label class="mut">Цвет букв<input id="ti" type="color" value="${esc(th.ink||'#F4F4F5')}"></label><div class="row" style="flex-wrap:wrap;justify-content:flex-start;gap:10px">${sw('setink',INKS)}</div>
  <button class="sec" data-a="thr">Сбросить цвета</button>
- <div class="t" style="margin-top:8px">Аккаунт Google</div><div class="mut">Прогресс хранится в скрытой папке твоего Google Drive и подтягивается на любом устройстве. Нужен Client ID (инструкция в чате).</div>
+ <div class="t" style="margin-top:8px">Аккаунт Google</div><div class="mut">Прогресс хранится в скрытой папке твоего Google Drive и подтягивается на любом устройстве. Client ID уже вписан, просто нажми «Войти».</div>
  <label class="mut">Google Client ID<input id="gid" autocomplete="off" value="${esc(GID())}" placeholder="123-abc.apps.googleusercontent.com"></label>
  <div class="row"><button class="pri" data-a="gin">Войти через Google</button>${localStorage.getItem('enggon')?'<button class="sec" data-a="gout">Выйти</button>':''}</div>
  <div class="mut">${esc(GS||(gTok?'Подключено':'Не подключено'))}</div>
