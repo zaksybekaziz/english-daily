@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>English Daily</title>
+<meta name="theme-color" content="#0F0F12"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Crect%20width%3D%2724%27%20height%3D%2724%27%20fill%3D%27%230F0F12%27/%3E%3Cpath%20fill%3D%27%23FF5A36%27%20d%3D%27M12%203c.6%203.2%204.6%205%204.6%209.8a4.6%204.6%200%200%201-9.2%200c0-1.8.7-3.1%201.8-4%20.2%201.600.9%202.500%201.800%202.900C10.900%208.400%2010.400%205.600%2012%203z%27/%3E%3C/svg%3E"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Crect%20width%3D%2724%27%20height%3D%2724%27%20fill%3D%27%230F0F12%27/%3E%3Cpath%20fill%3D%27%23FF5A36%27%20d%3D%27M12%203c.6%203.2%204.6%205%204.6%209.8a4.6%204.6%200%200%201-9.2%200c0-1.8.7-3.1%201.8-4%20.2%201.600.9%202.500%201.800%202.900C10.900%208.400%2010.400%205.600%2012%203z%27/%3E%3C/svg%3E">
+<link rel="manifest" href="data:application/json,%7B%22name%22%3A%20%22English%20Daily%22%2C%20%22short_name%22%3A%20%22English%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22orientation%22%3A%20%22portrait%22%2C%20%22background_color%22%3A%20%22%230F0F12%22%2C%20%22theme_color%22%3A%20%22%230F0F12%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%2C%253Csvg%2520xmlns%253D%2527http%253A//www.w3.org/2000/svg%2527%2520viewBox%253D%25270%25200%252024%252024%2527%253E%253Crect%2520width%253D%252724%2527%2520height%253D%252724%2527%2520fill%253D%2527%25230F0F12%2527/%253E%253Cpath%2520fill%253D%2527%2523FF5A36%2527%2520d%253D%2527M12%25203c.6%25203.2%25204.6%25205%25204.6%25209.8a4.6%25204.6%25200%25200%25201-9.2%25200c0-1.8.7-3.1%25201.8-4%2520.2%25201.600.9%25202.500%25201.800%25202.900C10.900%25208.400%252010.400%25205.600%252012%25203z%2527/%253E%253C/svg%253E%22%2C%20%22sizes%22%3A%20%22any%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%20maskable%22%7D%5D%7D">
+<style>
+:root{--bg:#0F0F12;--ink:#F4F4F5;--card:color-mix(in srgb,var(--bg) 90%,var(--ink));--card2:color-mix(in srgb,var(--bg) 80%,var(--ink));--mut:color-mix(in srgb,var(--ink) 62%,var(--bg));--acc:#FF5A36;--acc2:#FF8A6B;--ok:#3DDC84;--bad:#FF6B6B}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-y:contain}button,a.btn,.card,.opt{touch-action:manipulation;-webkit-user-select:none;user-select:none}button:active,.card:active,.opt:active{transform:scale(.97);filter:brightness(1.15)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+#app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:calc(env(safe-area-inset-top) + 20px) calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 20px) calc(env(safe-area-inset-left) + 16px);display:flex;flex-direction:column;gap:16px}
+input,select{width:100%;margin-top:6px;min-height:48px;border-radius:14px;border:2px solid var(--card2);background:var(--card);color:var(--ink);font:inherit;font-size:16px;padding:0 14px}
+button,a.btn{font:inherit;cursor:pointer;border:0;border-radius:28px;min-height:52px;padding:0 20px;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.pri{background:var(--acc);color:#0F0F12}.sec{background:var(--card2);color:var(--ink)}.ok{background:var(--ok);color:#0F0F12}
+button:disabled{opacity:.45;cursor:default}
+.card{background:var(--card);border-radius:20px;padding:16px;display:flex;align-items:center;gap:14px;border:0;color:var(--ink);width:100%;text-align:left;min-height:0;font-weight:400}
+.ico{width:48px;height:48px;border-radius:14px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:var(--acc2);flex:none}
+.bar{height:5px;border-radius:3px;background:var(--card2);margin-top:10px}.bar i{display:block;height:5px;border-radius:3px;background:var(--acc)}
+.mut{color:var(--mut);font-size:14px}.t{font-size:17px;font-weight:700}
+.top{display:flex;align-items:center;gap:12px}.back{background:var(--card2);color:var(--ink);width:44px;min-height:44px;padding:0;border-radius:50%;flex:none}
+.hero{display:flex;flex-direction:column;align-items:center;gap:2px;padding-top:8px}.hero b{font-size:72px;line-height:1}
+.wk{display:flex;justify-content:space-between;padding:0 4px}.wk span{width:38px;height:38px;border-radius:50%;background:var(--card2);color:var(--mut);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.wk .d{background:var(--acc);color:#0F0F12}.wk .n{outline:2px solid var(--acc2)}
+.big{font-size:40px;font-weight:800;text-align:center;margin-top:12px}.read p{font-size:18px;line-height:1.6;margin:0 0 16px}
+.opt{background:var(--card);color:var(--ink);border-radius:16px;justify-content:flex-start;text-align:left;font-weight:600;font-size:16px;padding:14px 16px;min-height:52px;width:100%}
+.opt.g{background:color-mix(in srgb,var(--ok) 25%,var(--bg));outline:2px solid var(--ok)}.opt.r{background:color-mix(in srgb,var(--bad) 25%,var(--bg));outline:2px solid var(--bad)}
+.fix{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(env(safe-area-inset-bottom) + 10px);background:var(--bg);border-top:1px solid var(--card2)}
+.sp{flex:1}.row{display:flex;gap:12px}.row>*{flex:1}.err{background:color-mix(in srgb,var(--bad) 25%,var(--bg));border-radius:16px;padding:14px;font-size:15px}
+.load{display:flex;flex-direction:column;align-items:center;gap:14px;padding:60px 0;color:var(--mut)}
+.spin{width:36px;height:36px;border-radius:50%;border:4px solid var(--card2);border-top-color:var(--acc);animation:s 1s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+@media (max-width:360px){.hero b{font-size:60px}.big{font-size:32px}.wk span{width:34px;height:34px;font-size:12px}button,a.btn{font-size:16px;padding:0 14px}.read p{font-size:17px}}
+@media (max-height:520px){.hero b{font-size:44px}.load{padding:24px 0}}
+@media (min-width:700px){#app{max-width:560px}.fix>.row{max-width:520px!important}}
+.fix{padding-left:calc(env(safe-area-inset-left) + 16px);padding-right:calc(env(safe-area-inset-right) + 16px)}
+.read{overflow-wrap:anywhere;hyphens:auto}.t,.card{overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const VIDEOS={"bbc":["f2FlKi3GNvQ|What is ghosting and why do people do it?","Y8AsgoNhAv8|Election victory for Spain's Conservatives","KLf25wR7bNQ|How do you take your tea?","Q0Cgk4kKDfQ|Is Gen Z getting less intelligent?","ssEOLoy8hcw|COP31 talks end with no agreement","60DxmhYEyHI|Do you get embarrassed easily?","oHxs1dCUXlI|Is our health being affected by microplastics?","0sC1t5Enq78|Hidden camera and AI used to cheat in an exam in South Korea","Z6pHAPhiQqM|Do you like to relax in the countryside?","h-NZcQF7jgI|Learning from different generations","mdrSqiyNXO4|How experts say you can boost fibre in your diet","z5H_dK2b7K0|Do you like weddings?","-ukHyqiEH1U|Could vaccines cure cancer?","6eBEGgGegOE|Hackers make freezers heat to 50C","LMtpF7ZQqGA|Octopuses or dolphins? Which is your favourite?","npka43vhwNo|In a warming world, is air conditioning all positive?","8P1StZMmGJ8|Lula surprises many with fourth election win","VFA53-P4yPo|Tips for feeling confident in job interviews","pjFlVc-EDzc|What should you eat for a better night's sleep?","JYjXBX5kVCg|Why are so many young people around the world protesting?","KHimUkNBDiQ|What are your favourite famous sites?","CelIpn03m1w|Why gold is so valuable","_2QcoQfXsr8|What's happened at Riyadh airport?","I4G9TjlbdtM|Films at home or at the cinema - which is better?","9ZdPuQtQyUU|Is this the end of British drinking culture?","2ZuZV-dlyto|Why are students protesting in France?","0W6PymVdXVw|I enjoy flying but airports are stressful","GDwLjLHsGGg|What can science tell us about the pain of a broken heart?","j53ZUncFzhw|Mental distress is a real issue, says new review","UcfT3qOhyF0|I love autumn!","1VQNMDSzWpE|Is scratching good for us?","M6gAF_YCzGY|Trump and Xi to meet in Washington summit","HHLfkHkUc14|Neil's difficult summer job in Canada","rCIs5x0SGTY|How do you feel when someone says no?","f_MUzfzI4RM|Humans could lose control of AI systems, AI boss says","P3jsDVjil2o|Our favourite sweet foods","-XcALxwXJVY|Can apps teach you a language?","ScyumiPXca8|Transplanted pig kidney works inside patient for record nine months","E3G-dsvZHGU|When is it OK to complain?","pEO9-iPZQWA|Climate and extreme weather","FuExlxdoTcY|Nepal recovering from impact of flash floods","q4JyFF46528|Do you like cleaning?","xwseWCSXD3Y|How are smell adjectives different?","zl0dwwKhmuM|AI hacking other companies by itself, causing security fears","BFJsSnEEGrI|How do you take your coffee?","SC_opiKLohg|Sharing the road with driverless cars","8ip3fMwdhx0|US states call for changes to Instagram and Facebook","S8tzsU2zHH4|Funny and smart in my own language, but boring in English","qfQ61oYIbxY|Are you in a good or bad mood?","D9jZMLm72a8|Who does the housework?","K8Dwy0u5pp8|Europe's first solar eclipse since 1999","raGILk0PO34|How to set goals and make progress","ChYnYM0txRk|Do you like spicy food?","sv9DItmJvlI|How do climate scientists make predictions?","MlHJCNLa__k|60,000 migrants cross Spanish border","bGxdYW_6rjQ|Pros and cons of living in a city","0XccoTXPu_c|What if athletes were allowed to take drugs?","zXz72SmVg2E|Gamers unhappy about the end of PlayStation discs","W_yFHgHafKM|How to talk about your family tree in English","ut3b9qDHvEQ|Children in war zones","qRsLwL9lJQg|Social media more popular news source than TV","wDFV1sZo1gY|Worried about not getting the joke?","n0rrgJ4MGdY|A real conversation in easy English about hair","MSJMJxd1udk|How do footballers cope with high-pressure scenarios?","gUuDZ5U8P0k|Benefits of drinking coffee and caffeinated drinks","pnDEWUSPFWc|How to speak clearly in English without losing your accent","6Bzmb8uFQz4|What's your dream job?","hb1CBEENiPQ|Should we cycle more?","pNRSi4henGA|Taylor Swift Wedding","PC1UA04O-TQ|Is speaking English in group conversations difficult?","3FP-RbqWB_s|The things we throw away","vxoPApiNZBU|Rude emails","cMxDulMKJcY|Venezuela earthquakes","PFbNW6uqUeg|Fluent English speakers can be hard to understand","z0qA_5vDl0g|Are you a tidy or messy person?","-idY8F7LOSE|Stress-free family meals","AtFbr0bh394|Keir Starmer resigns as UK Prime Minister","zHtYIr-SLFI|Does your mind go blank when you speak English?","M_HGq2smydM|How English speakers talk about brothers and sisters","m7IlyBEyi3c|Limiting screen time for children","UWwpe7cHxXw|US and Iran to sign peace deal","UqxoNY0Y2k8|Does the fear of making mistakes stop you speaking English?","vx_r_9Z7DrY|What are you doing this summer?","vOuhs1mA0xo|How advertisers make us spend money","aLr--T6FBLc|Fifa World Cup excitement and concern","j64n3KdIob0|How to talk about your brain","Cq8v437OWyU|The power of poetry","j25wX7H1fnk|What could a super El Nino bring?","Gct6PU-D5qw|Learn the language of secrets","dgFm7A8pyzo|Living with debt"],"easy":["ePUNaOW8EZQ|CONVERSATIONS With COUPLES","bB4DwsBX8WQ|Podcast #104 - Expressions Native Speakers REALLY Use","rueXDmgCKCY|English CONVERSATION Practice","A3lus5bZ3A4|Podcast #103 - Conversations About Friendship","9Kn14bCrtK0|Conversations in English on ZOOM","JtmfRwBZONY|Podcast #102 - How to be Indirect in Conversations","JjEJQzRQFa0|Conversations in the Past/Present/Future Tense","bsrT3tETGaQ|Get Confident Speaking English in Weeks","jfBDcoWUKHs|Podcast #100 - We Answer YOUR Questions","v8ecvyglvJ8|Conversations in English For Tourists","mgYE-v02kds|ESSENTIAL Vocabulary with REAL Phone CONVERSATIONS","j1fh6RTIxx4|Conversations and Vocabulary for WORK","6TqJ61h7OmQ|Podcast #95 - 10 Different Ways to Say SORRY","mzNcsRmuK7I|CONVERSATIONS with COUPLES in BRIGHTON","XWMEzACl6Xs|Podcast #93 - We Tested Our Relationship","b7WcAmzNZ88|Everyday CONVERSATIONS and VOCABULARY for Shopping","UsvNXyblKz8|CONVERSATIONS with Retired People: Life Advice","YVijbzh48kk|CONVERSATIONS in British Pubs","TwBYlBjbokU|Everyday Conversations with Strangers","HU9wGpwUa4U|CONVERSATIONS and Vocabulary for TOURISTS","-dgmtJzmOic|Can GERMAN STUDENTS Make CONVERSATIONS in ENGLISH?","r48EkZoSFmQ|Podcast #86 - 5 Ways to SURVIVE a British Pub","yl--RTTtKLs|English Conversations for Shopping","nAEKNUt6t6s|Conversations with Non-native English Speakers","5K4Pr9Jts5s|Listening Comprehension: Life in Germany vs the UK","PL0gmUlWLEY|Podcast #83 - American English vs British English","WwVywwXCVgw|Learn English with Real CONVERSATIONS","FxgpbBmclnI|Podcast #81 - 10 Useful Idioms for English Conversations","1sTNgmmL06Y|Everyday Conversations with Strangers 2","9iLcj6kfn_0|Learn 50 English Words and Their Opposites","1zQrdBJf4MY|Podcast #78 - 5 Things You Should Never Do in Britain","gHSR4-9MzJs|Podcast #77 - A German Reviews Traditional British Food","uhOmwkfjROg|Culture Shocks in Germany! UK vs Berlin Life","BNq17ed4Bc8|English Conversations about JOBS and WORK","ytq2Z5MefK8|Podcast #74 - 5 Strange UK Work Habits","IDQVdJhjNA4|LEARN ENGLISH with EVERYDAY CONVERSATIONS","SnvM5Wm06UU|Our HOLIDAY in WALES","7PBmMmEt1Nc|Podcast #72 - 5 British Things That Annoy Germans","wB6lNQz7PmU|ENGLISH Conversations About JAPAN and Japanese Culture","yUdhPFXRFmM|What Are Your Plans Today?","hGeQsn2QlJg|Podcast #60 - 5 UNKNOWN British Traditions","3jgVxXOMIaY|Podcast #69 - CHILDREN'S TV We Watched","J0F92hKi1n0|Can GERMANS Pass an IELTS English SPEAKING TEST?","u9uPW7tL_bI|Podcast #66 - 20 LOVING NICKNAMES","LMJMGRe0MBo|Angela Barnes Explains BRITISH HUMOUR for ENGLISH LEARNERS","NhpkGrabLqw|What are English STEREOTYPES?","xYgNJ3DjqdU|Podcast #65 - How BRITISH are YOU?","dDkJe_n8iyM|We LIVED on a GERMAN ISLAND","5BMlBhM2pHU|Podcast #63 - British Culture Quiz","8w4Rxz6epIw|Do GERMANS Understand English?","g5e_U8J0X8o|WHAT do British People REGRET?","mVDZcsb5lro|Podcast #60 - Mitch's Monthly Recap","q9qbH6rw9lg|ESSENTIAL CAR VOCABULARY in Slow ENGLISH","mNTlCFtGpJ4|EXPLORE the UNITED KINGDOM","wvWyr6SBGnA|The SOCIAL CLASS System EXPLAINED","UOT2BT7w-DE|What BRITS REALLY THINK About the POLISH","fok0qbA4Fww|How MUCH MONEY Do You Pay FOR YOUR RENT?","OVts5whiY5Y|WHY Are BRITS Moving to LIVE IN FRANCE?","KgCyU8f5UbI|We Answer YOUR QUESTIONS!","NG--e3VxMQo|Podcast #50 - BRIT & GERMAN React to BRITISH MEMES","TzLYolV_5L0|What BRITS REALLY Think of the USA in 2024","LrV7H9FqLsE|Asking People in Brighton HOW MUCH MONEY They Earn","7zm1vlrg6NY|HOW Did You REALLY FALL in LOVE?","fEacJtQbTko|Asking FRIENDS in BRIGHTON How They Met","yhWfaJKy4Fo|What BRITISH People REALLY THINK About AUSTRALIANS","1-BRSuzNB2o|American English vs British English","zHYpDnDykjo|The WINNERS of EURO 24 are","4Utxe1JbiZ8|BRAZILIANS React to Eating BRITISH SNACKS","SA6AWcQDU1U|Do BRITS MISS the EUROPEAN UNION?","xBcx9CvdHyU|GERMANY vs UK - 10 MORE Cultural DIFFERENCES","J-KKHoEQRHA|Welcome to Easy English","2eXHcmbqFFg|CONVERSATIONS at a HOTEL in SLOW ENGLISH","ftPWjaZrBCE|How Did YOU Meet Your BEST FRIEND?","hEUsFFauEIw|Asking MORE COUPLES in BRIGHTON How They Met","-OknSRRyFJE|CONVERSATIONS at the AIRPORT in SLOW English","iRki2C-YsQo|Can GERMANS Pronounce UK CITY Names CORRECTLY?","QdBrS0MQJbg|English CONVERSATION for BEGINNERS - DOG Routine","hvBHUZsX9n8|WHAT is Considered RUDE In the UK?","ilovOz2nnRw|Asking COUPLES in BRIGHTON How They Met","LAYbOaKn8DY|CONVERSATION at the DOCTOR and HOSPITAL","LLLJwE6vr2k|RESTAURANT CONVERSATION in SLOW ENGLISH","ADxTBfGq_r8|UK Travel VLOG - The Peak District","AnNuM2C0HXY|What SOUTHERNERS Think of NORTHERNERS","ZyhFrcUP16w|British Jokes","F0sd7xR9d1g|10 DIFFICULT English PRONUNCIATIONS for GERMANS","nvhcPK_IsIQ|Why do BRITISH People LOVE the PUB?","ogNynYq1IxE|Where do Brits HOLIDAY in the SUMMER?","c3BuBqR3clk|Why Do BRITS LOVE Living in the UK?"],"bob":["TOmXm1mbWOg|The Shortest English Lesson Ever!","0fSCTS6gftw|Let's Learn English! Topic: Taxes!","a2jG1tYUnvk|Learn English Vlog: Could I Look Like Santa?","jgk6Tkvc8rw|Let's Learn English! Topic: Electricity!","wwAfHE4DUiI|You Understand My English, But Not Others. Here's Why","yU69U4mzIec|Let's Learn English! Topic: Superstitions!","LhIpEV5Y7fM|3 Questions about Your English Learning","5G1s3rvzuYA|Let's Learn English! Topic: Halloween Candy!","LijxpZx9sko|Are You Using Subtitles the Wrong Way to Learn English?","cUpph2l32tg|Let's Learn English! Topic: Conveniences!","TS7RqMBKic8|8 Simple Games to Help You Think in English","NkRrQSN1kj4|Let's Learn English! Topic: Trips and Travel!","93gOOsREkLQ|How to Talk About Things You're Thankful For!","-IL7nMICkbE|Let's Learn English! Topic: Fast and Furious Vocabulary!","7fUk5bVvjCk|12 English Phrases about Improving Your English!","Tn0iwIqmsQc|Let's Learn English! Topic: Damage and Wear!","K1s2lv4cpw0|Shut Up! and 7 More Ways to Express Disbelief in English","bDp9Gowq3io|Let's Learn English! Topic: Flowers!","ZGcBNibwSrY|I Survived! 8 English Phrases to Use After Difficult Situations","L1hN5VdAT2w|Let's Learn English! Topic: Change!","RQAWAS-c7xw|Talking about Likes and Dislikes - A Real Conversation with Bob and Jen","EVu1pi2LE50|Let's Learn English! Topic: Action Verbs!","gutKBwuG2bw|English Slang: 12 Words You Need to Know!","yyi0EA5bQ70|Let's Learn English! Topic: The Outside of Things!","MP4VMulJHIc|Wednesdays with Bob #270: An Intersection","Do9ikN_NqtE|Words and Phrases about Clothing & How People Dress","ANFdXocTwC4|Topic: Phrasal Verbs I Haven't Taught You Yet!","GjFs4BlzK5s|How To Describe Yourself In English Part 2","6_MFVznMSJk|Topic: Types of Messages!","8S41NVYxR-g|10 Mistakes People Make When Learning English!","HL_0r29LyI4|Topic: Attachments, Addons, Doodads, and More!","lAFtv19rvkQ|3 Goals You Can Set To Help Improve Your English","E8CbFe0HCAY|Let's Learn English! Topic: NO!","FjVxlQjkKOQ|How To Talk About Ageing In English!","jrA7ZaWUXT8|Topic: Tools Part 3!","w9ZnxzIvsXY|Topic: Advanced Weather Vocabulary!","7hznzzChg-0|Everyday English for Heat Waves and Hot Days!","JX50Dz71BiQ|Topic: English Phrases with in the...","vev36kcTMyI|Topic: English Phrases with out of...","qG23u6_W98Y|Learn Some Relaxing English Phrases","vHgmhvXYE8w|Topic: Compound Words in the Countryside!","jl2qSQPspzo|Topic: The World Cup!","CJ4dzR8aWrE|Who Should I Cheer For In The World Cup? Writing Practice","DgkvMk-qCHM|Topic: Along the Road!","wgWIlZV1OII|Phrases English Speakers Use Every Day","8eDvcpkCyq8|Topic: Opposites with -un","xmgRkQhI9dY|Topic: Before and After!","DW_G5c7zXhM|How to Talk about a Long Weekend in English!","JzdgeX80Cx0|Topic: What is That Thing?","NaXrzSjsMdI|How to Remember New English Vocabulary","QLP89lkCKxE|Topic: Patterns and Shapes!","TH7aVm4bwkQ|How to Rate Things in English!","KAWKFXaTJOA|Topic: Describing the Rich & Famous!","Bd14YrNS6SQ|Why Are You Learning English?","AoUDp1f3LCU|Topic: Found in the Wild!","wYSzbxEPxNU|An English Lesson about Being Busy","20xXea7-Aag|Topic: Describing New Things!","EebIaiwNh9k|Let's Learn English at the Food Court!","cw_unYR23Ic|Topic: Junk and Garbage!","hmni48hRKLk|Is This English Lesson Just Filler?","wXw0HvG077M|Topic: Hospitals","UJB8DELz3Lc|Topic: Describing Cars and Transportation","L9u2Ae4gbtQ|Topic: Describing Clothing","FZCyiyelsfg|Want to Think in English? Try This Daily Technique!","W-kHnKWrz2g|Topic: Describing People Part 2!","43xsHPFMMOU|Let's Learn English at the Airport!","NLbPtiiXtjw|Topic: Describing People!","_PLy0sf5lto|Two of the Nicest English Phrases You Need to Know","kqkp7vq3rHM|Topic: Science!","nlBB3rhwrMc|Gloomy English Words for a Dreary Day!","7UXpq9wIm44|Topic: Buying and Selling!","pGxYVrXxl6M|Over 35 People Corrected My English, But Were They Right?","Ab5FRo1CYmE|Topic: Fun and Quirky English Idioms","5a--0VfqWWs|The 3 English Study Habits That Actually Work","mAqvxbP-R98|Topic: Cold and Snow Weather!","BSDaR9nDQ6E|Snow Vocabulary While Cleaning My Driveway","oJ7LgCnIeA8|Topic: Hard Working Verbs!","AHpyC1mKcd4|Well Off or Filthy Rich? Describe Rich People in English","yFmJWWUVr9k|Topic: Struggles and Problems","D5aDbrnhazQ|Topic: Bigger and Smaller!","njYWKGzuEr4|Topic: Home Remedies!","pcFvIlzf43Q|Merry Christmas and Happy New Year!","EnjcP_c7XGc|Topic: Adjectives for Work!","dTkHF9wZtjA|Learning English? Get A Head Start This Month!","6czx_HsbUFo|Topic: Annoying Situations!","Bt1GRURds9g|A Casual English Lesson - Wednesdays with Bob #243","O4xlwQBxfQg|Topic: Indoor Sports!","zAnvU7QpjzU|Drone Vocabulary for English Learners","hZtrN19pn4Q|Topic: Common Verbs!","L0JXae4x6RI|English Phrases with the Word STEP in Them"]};
+const SP=(t,ab)=>`<button class="back" data-a="say" data-t="${esc(t)}" aria-label="Произнести слово" style="${ab?'position:absolute;top:12px;right:12px':'width:36px;min-height:36px;margin-left:8px;vertical-align:middle'}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>`;
+let AU=null;
+async function say(t){try{if(AU)AU.pause();AU=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en-US&q='+encodeURIComponent(t));await AU.play()}catch(e){}}
+const fixBar=h=>`<div style="height:96px"></div><div class="fix"><div class="row" style="max-width:440px;margin:0 auto">${h}</div></div>`;
+const FL=(s,c)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}" aria-hidden="true"><path d="M12 2c.6 3.6 5 5.6 5 11a5 5 0 0 1-10 0c0-2 .8-3.4 2-4.4.2 1.8 1 2.8 2 3.2C11 8.6 10.4 5.6 12 2z"/></svg>`;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const TODAY=()=>dkey(new Date());
+const YEST=()=>{const d=new Date();d.setDate(d.getDate()-1);return dkey(d)};
+const WORDS_GOAL=20;
+const TOPICS=["a small town that reinvented itself","the first day at a new job","how people sleep around the world","a lost wallet and an honest stranger","the history of a common invention","a language that is disappearing","a rescued animal","life on a research station","street food in a big city","why we dream","an unusual hobby","a neighbour who changed someone's life","how a bridge or building is made","a marathon runner's first race","the secrets of a good conversation","a day in the life of a pilot","a festival that brings people together","how bees help us","learning to cook from grandparents","a startup that recycles old clothes","the story of a famous painting","an unexpected friendship online","what makes a city liveable","a trip by train across a country","why laughter is good for health","a volunteer at an animal shelter","the future of electric cars","how coffee travels from farm to cup","a teenager who built an app","climbing a mountain for the first time","a surprising scientific discovery","daily life in a city abroad","how technology changes work","a famous historical event told as a story","health and sleep habits","travel and a cultural misunderstanding","a young person starting a business","nature and animals","food and traditions around the world","sports and teamwork","money and smart spending","friendship and communication","space and the future","a mystery solved by ordinary people","education and learning new skills","the environment and small everyday actions"];
+const CH={bbc:'BBC Learning English',easy:'Easy English',bob:'Bob the Canadian'};
+let S,T,V={view:'home'},H=false,Q=null;
+const DEF={v:1,streak:0,best:0,hist:[],lastDone:null,dayN:0,known:[],knownItems:[],learning:[],seenWords:[],seenVideos:[],seenTitles:[],mistakes:[],idioms:[],seenPara:[],seenSpeak:[],today:null,dayIdx:[],ts:0};
+
+function save(){S.ts=Date.now();S.seenWords=S.seenWords.slice(-4000);S.seenTitles=S.seenTitles.slice(-400);S.seenPara=S.seenPara.slice(-1500);S.seenSpeak=S.seenSpeak.slice(-300);S.seenVideos=S.seenVideos.slice(-400);S.mistakes=S.mistakes.slice(0,60);const t=S.today;
+ if(t&&(t.words.learned.length||t.texts)){if(!S.dayIdx.includes(t.date))S.dayIdx.push(t.date);try{localStorage.setItem('engday_'+t.date,JSON.stringify(t))}catch(e){}}
+ try{localStorage.setItem('engdaily1',JSON.stringify(S))}catch(e){}
+ gPushSoon()}
+function fixState(){S=Object.assign({},DEF,S||{});
+ if(S.lastDone&&S.lastDone!==TODAY()&&S.lastDone!==YEST())S.streak=0;
+ if(!S.today||S.today.date!==TODAY())S.today=null;
+ T=S.today}
+function loadLocal(){try{S=JSON.parse(localStorage.getItem('engdaily1')||'null')}catch(e){S=null}fixState()}
+
+const CFG=()=>{try{return JSON.parse(localStorage.getItem('engcfg')||'{}')}catch(e){return{}}};
+const DEFM={gemini:'gemini-flash-latest',openrouter:'google/gemini-2.0-flash-exp:free'};
+function parseJ(t){t=String(t).replace(/^```(?:json)?\s*|\s*```$/g,'').trim();const i=Math.min(...['[','{'].map(c=>{const k=t.indexOf(c);return k<0?1e9:k}));const j=Math.max(t.lastIndexOf(']'),t.lastIndexOf('}'));return JSON.parse(t.slice(i,j+1))}
+async function F(u,o){for(let i=0;i<3;i++){const r=await fetch(u,o);if(![429,500,503].includes(r.status))return r;await new Promise(z=>setTimeout(z,[3000,6000,10000][i]))}return await fetch(u,o)}
+async function gen(prompt){
+ const c=CFG();if(!c.key)throw new Error('Сначала добавь ключ в настройках (значок шестерёнки на главной).');
+ const p=c.provider||'gemini',m=c.model||DEFM[p];let r,j,t;
+ if(p==='gemini'){
+  const call=mm=>F('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(mm)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':c.key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json',temperature:0.9,maxOutputTokens:8192}})});
+  r=await call(c.auto||m);
+  if(r.status===503&&!c.model)r=await call('gemini-flash-lite-latest');
+  if(r.status===404&&!c.model){const L=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',{headers:{'x-goog-api-key':c.key}});
+   if(L.ok){const ms=((await L.json()).models||[]).filter(x=>(x.supportedGenerationMethods||[]).includes('generateContent')&&/flash/.test(x.name)&&!/lite|image|tts|live|thinking|exp|preview/.test(x.name)).map(x=>x.name.replace('models/','')).sort().reverse();
+    if(ms[0]){c.auto=ms[0];try{localStorage.setItem('engcfg',JSON.stringify(c))}catch(e){}r=await call(ms[0])}}}
+  if(!r.ok)throw new Error('Ошибка API '+r.status+': '+(await r.text()).slice(0,140));
+  j=await r.json();t=j.candidates&&j.candidates[0]&&j.candidates[0].content.parts.map(x=>x.text).join('')}
+ else{
+  r=await F('https://openrouter.ai/api/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.key},body:JSON.stringify({model:m,messages:[{role:'user',content:prompt}],temperature:0.9,max_tokens:8000})});
+  if(!r.ok)throw new Error('Ошибка API '+r.status+': '+(await r.text()).slice(0,140));
+  j=await r.json();t=j.choices&&j.choices[0]&&j.choices[0].message.content}
+ if(!t)throw new Error('Пустой ответ, попробуй ещё раз');
+ try{return parseJ(t)}catch(e){throw new Error('Ответ пришёл неполным. Нажми «Повторить».')}}
+const shuffleQ=q=>{const o=q.options.map((t,i)=>({t,c:i===q.answer}));for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return{q:q.q,options:o.map(x=>x.t),answer:o.findIndex(x=>x.c),why:q.why}};
+const QFMT='"questions":[{"q":"","options":["","","",""],"answer":0,"why":"short explanation in Russian"}]';
+
+const lc=x=>String(x==null?'':x).toLowerCase().trim();
+async function chk(data,what){try{const r=await gen(`You are a meticulous editor of English-learning material for Russian speakers. Review this JSON (${what}) and fix every mistake: spelling, grammar, unnatural wording, wrong or inaccurate Russian translation, wrong part of speech, wrong American IPA, example sentences that do not contain the target word, and for quizzes any question that lacks exactly ONE clearly correct option (the "answer" index must point to it and "why" must be correct). Keep the same JSON structure, field names and number of items, and do not shorten texts. Return ONLY the corrected JSON.\n`+JSON.stringify(data));
+ const ok=Array.isArray(data)?Array.isArray(r)&&r.length===data.length:r&&typeof r==='object'&&!Array.isArray(r)&&Object.keys(data).every(k=>k in r);return ok?r:data}catch(e){return data}}
+const arr=r=>Array.isArray(r)?r:Object.values(r||{}).find(Array.isArray)||[];
+function vq(qs){return Array.isArray(qs)?qs.filter(q=>q&&typeof q.q==='string'&&q.q.trim()&&Array.isArray(q.options)&&q.options.length===4&&q.options.every(o=>typeof o==='string'&&o.trim())&&new Set(q.options.map(lc)).size===4&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<4):[]}
+const THEMES=[{"n":"Education","r":"Образование","w":[["education","Образование"],["knowledge","Знания"],["skill","Навык"],["ability","Способность"],["subject","Предмет"],["lesson","Урок"],["lecture","Лекция"],["assignment","Задание"],["homework","Домашняя работа"],["exam","Экзамен"],["test","Тест"],["grade","Оценка"],["degree","Степень, диплом"],["certificate","Сертификат"],["university","Университет"],["college","Колледж"],["school","Школа"],["student","Студент"],["teacher","Учитель"],["professor","Профессор"],["classmate","Одноклассник"],["classroom","Класс, аудитория"],["library","Библиотека"],["research","Исследование"],["project","Проект"],["course","Курс"],["training","Обучение, тренировка"],["practice","Практика"],["improve","Улучшать"],["develop","Развивать"],["understand","Понимать"],["explain","Объяснять"],["remember","Помнить"],["forget","Забывать"],["prepare","Подготавливать"],["concentrate","Концентрироваться"],["focus","Сосредоточиваться"],["discuss","Обсуждать"],["participate","Участвовать"],["achieve","Достигать"],["succeed","Добиваться успеха"],["fail","Терпеть неудачу"],["attend","Посещать"],["graduate","Окончить учебное заведение"],["opportunity","Возможность"],["challenge","Трудность, вызов"],["effort","Усилие"],["progress","Прогресс"],["independent","Независимый"],["academic","Учебный, академический"]]},{"n":"Technology","r":"Технологии","w":[["technology","Технология"],["device","Устройство"],["equipment","Оборудование"],["software","Программное обеспечение"],["hardware","Аппаратное обеспечение"],["application","Приложение"],["website","Веб-сайт"],["internet","Интернет"],["network","Сеть"],["connection","Соединение"],["data","Данные"],["information","Информация"],["digital","Цифровой"],["online","Онлайн"],["artificial","Искусственный"],["intelligence","Интеллект"],["algorithm","Алгоритм"],["database","База данных"],["security","Безопасность"],["privacy","Конфиденциальность"],["password","Пароль"],["account","Аккаунт, учётная запись"],["screen","Экран"],["keyboard","Клавиатура"],["battery","Батарея"],["download","Скачивать"],["upload","Загружать"],["install","Устанавливать"],["update","Обновлять"],["delete","Удалять"],["create","Создавать"],["design","Проектировать"],["develop","Разрабатывать"],["invent","Изобретать"],["discover","Открывать"],["access","Получать доступ"],["share","Делиться"],["search","Искать"],["communicate","Общаться"],["replace","Заменять"],["improve","Улучшать"],["convenient","Удобный"],["efficient","Эффективный"],["advanced","Продвинутый"],["modern","Современный"],["complex","Сложный"],["reliable","Надёжный"],["automated","Автоматизированный"],["innovation","Инновация"],["impact","Влияние"]]},{"n":"Environment","r":"Окружающая среда","w":[["environment","Окружающая среда"],["nature","Природа"],["climate","Климат"],["weather","Погода"],["pollution","Загрязнение"],["waste","Отходы"],["plastic","Пластик"],["rubbish","Мусор"],["recycling","Переработка"],["resource","Ресурс"],["energy","Энергия"],["electricity","Электричество"],["fuel","Топливо"],["fossil","Ископаемый"],["renewable","Возобновляемый"],["solar","Солнечный"],["wind","Ветер"],["emission","Выброс"],["carbon","Углерод"],["global","Глобальный"],["warming","Потепление"],["deforestation","Вырубка лесов"],["forest","Лес"],["wildlife","Дикая природа"],["species","Вид"],["habitat","Среда обитания"],["ecosystem","Экосистема"],["biodiversity","Биоразнообразие"],["ocean","Океан"],["river","Река"],["soil","Почва"],["drought","Засуха"],["flood","Наводнение"],["disaster","Катастрофа"],["protect","Защищать"],["preserve","Сохранять"],["reduce","Сокращать"],["reuse","Использовать повторно"],["recycle","Перерабатывать"],["conserve","Беречь"],["damage","Наносить ущерб"],["destroy","Уничтожать"],["affect","Влиять"],["cause","Вызывать"],["prevent","Предотвращать"],["sustainable","Устойчивый"],["harmful","Вредный"],["severe","Серьёзный"],["natural","Природный"],["solution","Решение"]]},{"n":"Health","r":"Здоровье","w":[["health","Здоровье"],["lifestyle","Образ жизни"],["diet","Рацион питания"],["nutrition","Питание"],["exercise","Физические упражнения"],["fitness","Физическая форма"],["activity","Активность"],["sleep","Сон"],["stress","Стресс"],["pressure","Давление"],["disease","Болезнь"],["illness","Заболевание"],["infection","Инфекция"],["symptom","Симптом"],["treatment","Лечение"],["medicine","Лекарство"],["doctor","Врач"],["patient","Пациент"],["hospital","Больница"],["healthcare","Здравоохранение"],["mental","Психический, умственный"],["physical","Физический"],["emotional","Эмоциональный"],["healthy","Здоровый"],["unhealthy","Нездоровый"],["balanced","Сбалансированный"],["regular","Регулярный"],["prevent","Предотвращать"],["recover","Восстанавливаться"],["suffer","Страдать"],["affect","Влиять"],["improve","Улучшать"],["maintain","Поддерживать"],["avoid","Избегать"],["consume","Употреблять"],["increase","Увеличивать"],["decrease","Уменьшать"],["risk","Риск"],["benefit","Польза"],["harm","Вред"],["habit","Привычка"],["obesity","Ожирение"],["disease","Болезнь"],["strength","Сила"],["weakness","Слабость"],["energy","Энергия"],["relax","Расслабляться"],["tired","Уставший"],["exhausted","Измученный"],["well-being","Благополучие"]]},{"n":"Work and Career","r":"Работа и карьера","w":[["career","Карьера"],["profession","Профессия"],["occupation","Род занятий"],["job","Работа"],["employment","Трудоустройство"],["unemployment","Безработица"],["salary","Зарплата"],["income","Доход"],["wage","Оплата труда"],["employer","Работодатель"],["employee","Сотрудник"],["colleague","Коллега"],["manager","Менеджер"],["leader","Руководитель"],["team","Команда"],["workplace","Рабочее место"],["office","Офис"],["company","Компания"],["business","Бизнес"],["organization","Организация"],["interview","Собеседование"],["experience","Опыт"],["qualification","Квалификация"],["responsibility","Ответственность"],["task","Задача"],["duty","Обязанность"],["opportunity","Возможность"],["promotion","Повышение"],["achievement","Достижение"],["success","Успех"],["failure","Неудача"],["apply","Подавать заявку"],["hire","Нанимать"],["employ","Трудоустраивать"],["manage","Управлять"],["lead","Руководить"],["earn","Зарабатывать"],["retire","Выходить на пенсию"],["resign","Увольняться по собственному желанию"],["develop","Развивать"],["improve","Улучшать"],["achieve","Достигать"],["flexible","Гибкий"],["professional","Профессиональный"],["experienced","Опытный"],["skilled","Квалифицированный"],["reliable","Надёжный"],["competitive","Конкурентоспособный"],["independent","Независимый"],["motivation","Мотивация"]]},{"n":"Society and Culture","r":"Общество и культура","w":[["society","Общество"],["culture","Культура"],["community","Сообщество"],["population","Население"],["citizen","Гражданин"],["government","Правительство"],["law","Закон"],["rule","Правило"],["policy","Политика, мера"],["rights","Права"],["freedom","Свобода"],["equality","Равенство"],["justice","Справедливость"],["poverty","Бедность"],["wealth","Богатство"],["inequality","Неравенство"],["crime","Преступность"],["violence","Насилие"],["safety","Безопасность"],["security","Защищённость"],["education","Образование"],["tradition","Традиция"],["religion","Религия"],["belief","Убеждение"],["value","Ценность"],["behaviour","Поведение"],["attitude","Отношение"],["relationship","Отношения"],["family","Семья"],["generation","Поколение"],["diversity","Разнообразие"],["identity","Идентичность"],["language","Язык"],["communication","Общение"],["influence","Влияние"],["support","Поддержка"],["respect","Уважение"],["accept","Принимать"],["respect","Уважать"],["encourage","Поощрять"],["prevent","Предотвращать"],["reduce","Сокращать"],["increase","Увеличивать"],["improve","Улучшать"],["develop","Развивать"],["common","Общий, распространённый"],["social","Социальный"],["responsible","Ответственный"],["equal","Равный"],["modern","Современный"]]},{"n":"Economy and Money","r":"Экономика и деньги","w":[["economy","Экономика"],["money","Деньги"],["income","Доход"],["expense","Расход"],["budget","Бюджет"],["cost","Стоимость"],["price","Цена"],["value","Ценность"],["profit","Прибыль"],["loss","Убыток"],["salary","Зарплата"],["wage","Оплата труда"],["tax","Налог"],["debt","Долг"],["loan","Заём"],["interest","Процент"],["bank","Банк"],["account","Счёт"],["cash","Наличные"],["currency","Валюта"],["payment","Платёж"],["investment","Инвестиция"],["business","Бизнес"],["market","Рынок"],["trade","Торговля"],["industry","Промышленность"],["product","Продукт"],["service","Услуга"],["consumer","Потребитель"],["customer","Клиент"],["demand","Спрос"],["supply","Предложение"],["inflation","Инфляция"],["unemployment","Безработица"],["poverty","Бедность"],["wealth","Богатство"],["growth","Рост"],["development","Развитие"],["increase","Увеличивать"],["decrease","Уменьшать"],["spend","Тратить"],["save","Сберегать"],["earn","Зарабатывать"],["borrow","Занимать"],["lend","Давать взаймы"],["afford","Позволить себе"],["purchase","Покупать"],["expensive","Дорогой"],["affordable","Доступный по цене"],["financial","Финансовый"]]}];
+const themeIdx=()=>T&&T.theme!=null?T.theme:Math.floor(Math.max(0,S.dayN-1)/7)%THEMES.length;
+const themeName=()=>{const t=THEMES[themeIdx()];return t.n+' · '+t.r};
+const PSL={n:' · сущ.',noun:' · сущ.',adj:' · прил.',adjective:' · прил.',v:' · глаг.',verb:' · глаг.',adv:' · нареч.',adverb:' · нареч.'},PMP={n:'n',noun:'n',v:'v',verb:'v',adj:'adj',adjective:'adj',adv:'adv',adverb:'adv'};
+async function needTheme(n){const th=THEMES[themeIdx()];
+ const have=new Set([...S.known,...S.learning,...S.seenWords,...T.words.pool.map(x=>x.w),...(T.words.items||[]).map(x=>x.w),...T.words.learned].map(lc));
+ const pick=th.w.filter(x=>!have.has(lc(x[0]))).slice(0,n).map(x=>({w:lc(x[0]),ru:x[1]})),need=n-pick.length;let r=[];
+ try{r=await gen(`Return ONLY a JSON array of ${n} objects {"w":"","pos":"n|adj|v|adv","ipa":"","ru":"","ex":"","exru":""} for an English learner (Russian speaker), vocabulary theme "${th.n}". Use exactly these words with these Russian translations (keep "w" and "ru" unchanged unless the translation is clearly wrong): WORDS: ${JSON.stringify(pick)}. ${need?`Also add ${need} more common B1-B2 single words on this theme, not in this list: ${[...have].slice(-300).join(', ')}.`:''} "pos" = part of speech of the word as listed. "ipa" = American IPA in slashes. "ex" = one natural, grammatically correct example sentence with the word, "exru" = its Russian translation.`);
+  r=await chk(arr(r).filter(x=>x&&typeof x==='object'),'vocabulary entries')}catch(e){r=[]}
+ const ok=[],seen=new Set();
+ for(const x of r){const w=lc(x.w||x.word),ru=String(x.ru||'').trim(),ex=String(x.ex||'').trim();if(!w||!/^[a-z][a-z' -]*$/.test(w)||!ru||!ex||seen.has(w)||have.has(w)&&!pick.some(p=>p.w===w))continue;seen.add(w);ok.push({p:PMP[lc(x.pos)]||'',w,ipa:String(x.ipa||'')+(PSL[lc(x.pos)]||''),ru,ex,exru:String(x.exru||'').trim(),t:1})}
+ pick.forEach(p=>{if(ok.length<n&&!seen.has(p.w)){seen.add(p.w);ok.push({p:'',w:p.w,ipa:'',ru:p.ru,ex:'',exru:'',t:1})}});
+ if(!ok.length)throw new Error('Не удалось получить тематические слова. Нажми «Повторить».');
+ T.words.pool.push(...ok.slice(0,n));save()}
+function mixPool(){const p=T.words.pool,t=p.filter(x=>x.t),g=p.filter(x=>!x.t),o=[];let i=0;while(t.length||g.length){if(t.length&&(i%4===2||!g.length))o.push(t.shift());else o.push(g.shift());i++}T.words.pool=o}
+async function needWords(pos){const NM={n:'nouns',v:'verbs',adj:'adjectives',adv:'adverbs'},PS={n:' · сущ.',noun:' · сущ.',adj:' · прил.',adjective:' · прил.',v:' · глаг.',verb:' · глаг.',adv:' · нареч.',adverb:' · нареч.'},PM={n:'n',noun:'n',v:'v',verb:'v',adj:'adj',adjective:'adj',adv:'adv',adverb:'adv'};
+ const avoid=[...new Set([...S.seenWords,...S.known,...S.learning])].slice(-800);
+ let r=await gen(`Return ONLY a JSON array of ${pos?6:15} objects {"w":"","pos":"n|adj|v|adv","ipa":"","ru":"","ex":"","exru":""}: real, common English words (single words, lower case) at CEFR B1-B2 level useful for news and everyday speech. ${pos?'ALL words must be '+NM[pos]+'.':'Exactly this mix: 6 nouns, 6 verbs, 2 adjectives, 1 adverb, shuffled in random order.'} "pos" is the part of speech. "ipa" = American IPA in slashes. "ru" = short accurate Russian translation in the sense used in the example. "ex" = one natural, grammatically correct example sentence containing the word. "exru" = its Russian translation. Never use any of these words: ${avoid.join(', ')||'(none)'}.`);
+ r=await chk(arr(r).filter(x=>x&&typeof x==='object'),'vocabulary entries');
+ const have=new Set([...avoid,...T.words.pool.map(x=>x.w),...(T.words.items||[]).map(x=>x.w),...T.words.learned].map(lc));const ok=[];
+ for(const x of r){const w=lc(x.w||x.word),ru=String(x.ru||x.translation||'').trim(),ex=String(x.ex||x.example||'').trim(),p=PM[lc(x.pos)]||'';
+  if(!w||!/^[a-z][a-z' -]*$/.test(w)||!ru||!ex||have.has(w)||(pos&&p&&p!==pos))continue;
+  have.add(w);ok.push({p,w,ipa:String(x.ipa||'')+(PS[lc(x.pos)]||''),ru,ex,exru:String(x.exru||x.example_ru||'').trim()})}
+ if(!ok.length)throw new Error('Не удалось получить слова. Нажми «Повторить».');
+ T.words.pool.push(...ok);save()}
+
+const LV=[['A2-B1','mostly simple tenses (present, past, future), short clear sentences, common everyday vocabulary, about 550 words'],['B1+','a mix of tenses incl. present perfect, conditionals type 1-2, modals, linking words, some phrasal verbs, about 700 words'],['B2','varied complex grammar: passive, reported speech, conditionals type 3, relative clauses, richer vocabulary and idioms, about 800 words']];
+async function oneText(i,avoid){const[l,d]=LV[i];let last;
+ for(let a=0;a<2;a++){try{
+  let r=await gen(`Write an original English reading text at CEFR level ${l} about: ${TOPICS[(S.dayN*3+i)%TOPICS.length]} (choose a fresh, specific angle). Level guide: ${d}. Grammar and spelling must be fully correct and natural, and use only structures suited to this level. A 5-minute read, plain paragraphs separated by blank lines, a concrete story or facts, no markdown. Then write 5 multiple-choice comprehension questions about the text (4 distinct options, exactly one correct, "answer" = index 0-3 of the correct option). Return ONLY JSON: {"title":"","text":"",${QFMT}}. Do not reuse these titles: ${avoid}.`);
+  r=await chk(r,'reading text at CEFR level '+l+' with quiz');
+  const qs=vq(r.questions);
+  if(!r||!r.title||typeof r.text!=='string'||r.text.length<1200||qs.length<5)throw new Error('Текст получился неполным. Нажми «Повторить».');
+  if(S.seenTitles.map(lc).includes(lc(r.title)))throw new Error('Название повторилось. Нажми «Повторить».');
+  return{level:l,title:String(r.title),text:r.text,questions:qs.slice(0,5).map(shuffleQ),done:false,score:0}
+ }catch(e){last=e}}throw last}
+async function needTexts(){
+ const avoid=S.seenTitles.slice(-60).join(' | ')||'(none)';
+ const rs=await Promise.all([0,1,2].map(i=>oneText(i,avoid)));
+ T.texts=rs;S.seenTitles.push(...rs.map(t=>t.title));save()}
+function pickVideos(vids){
+ T.videos=['bbc','easy','bob'].map(ch=>{
+  const l=vids[ch].map(s=>{const k=s.indexOf('|');return{id:s.slice(0,k),title:s.slice(k+1)}});
+  let v=l.find(x=>!S.seenVideos.includes(x.id));if(!v){S.seenVideos=S.seenVideos.filter(id=>!l.some(x=>x.id===id));v=l[0]}S.seenVideos.push(v.id);return{ch,id:v.id,title:v.title,opened:false,qs:null,done:false,score:0}});save()}
+function ensureToday(){if(!T){S.dayN++;T=S.today={date:TODAY(),theme:Math.floor((S.dayN-1)/7)%THEMES.length,words:{pool:[],learned:[]},texts:null,videos:null};save()}}
+const pct=(a,b)=>Math.round(100*Math.min(a,b)/b);
+const prog=()=>{const t=T;return{
+ w:t?t.words.learned.length:0,
+ t:t&&t.texts?t.texts.filter(x=>x.done).length:0,
+ v:t&&t.videos?t.videos.filter(x=>x.done).length:0,
+ s:t&&t.speak?t.speak.filter(x=>x.done.every(Boolean)).length:0}};
+function dayDone(){const p=prog();return p.w>=WORDS_GOAL&&p.t>=3&&p.v>=3}
+function checkDay(){if(H)return false;if(T&&!T.doneAll&&dayDone()){T.doneAll=true;S.streak=(S.lastDone===YEST())?S.streak+1:1;S.best=Math.max(S.best,S.streak);S.lastDone=TODAY();if(!S.hist.includes(TODAY()))S.hist.push(TODAY());S.hist=S.hist.slice(-120);save();return true}return false}
+
+function shell(inner,back,ba){return `<div class="top">${back?`<button class="back" data-a="${ba||(H?'dayhome':'home')}" aria-label="Назад"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>`:''}<div class="mut" style="flex:1">${back||''}</div></div>${inner}`}
+const loading=m=>`<div class="load"><div class="spin"></div><div>${esc(m)}</div></div>`;
+const errBox=(m,a)=>`<div class="err">${esc(m)}</div><button class="pri" data-a="${a}">Повторить</button><button class="sec" data-a="cfg">Настройки</button>`;
+
+function home(){
+ const p=prog(),done=T&&T.doneAll,wd=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+ const now=new Date(),dow=(now.getDay()+6)%7;
+ const days=wd.map((n,i)=>{const d=new Date(now);d.setDate(now.getDate()-dow+i);const k=dkey(d);return `<span class="${S.hist.includes(k)?'d':''} ${i===dow?'n':''}">${n}</span>`}).join('');
+ const row=(ic,t,s,pc,a)=>`<button class="card" data-a="${a}"><div class="ico">${ic}</div><div style="flex:1"><div class="t">${t}</div><div class="mut">${s}</div><div class="bar"><i style="width:${pc}%"></i></div></div></button>`;
+ const next=!T||p.w<WORDS_GOAL?'words':p.t<3?'texts':'listen';
+ return `<div class="top"><button class="back" data-a="hist" aria-label="История дней"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div style="flex:1"></div><button class="back" data-a="cfg" aria-label="Настройки"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div><div class="hero">${FL(112,S.streak>0&&(S.lastDone===TODAY()||S.lastDone===YEST())?'#FF5A36':'#3a3a42')}<b>${S.streak}</b><div class="mut" style="font-size:16px">${S.streak===1?'день':'дней'} подряд${S.best?` · рекорд ${S.best}`:''}</div></div>
+ <div class="wk">${days}</div>
+ ${row('Aa','Слова',`${Math.min(p.w,WORDS_GOAL)} из ${WORDS_GOAL}${p.w>WORDS_GOAL?` (+${p.w-WORDS_GOAL})`:''}`,pct(p.w,WORDS_GOAL),'words')}
+ ${row('¶','Тексты и вопросы',`${p.t} из 3 текстов`,pct(p.t,3),'texts')}
+ ${row('▶','Слушание',`${p.v} из 3 роликов`,pct(p.v,3),'listen')}
+ ${row('🎤','Говорение',`${p.s} из 3 карточек`,pct(p.s,3),'speak')}
+ ${S.mistakes.length?`<button class="card" data-a="mist"><div class="ico">!</div><div style="flex:1"><div class="t">Работа над ошибками</div><div class="mut">Вопросов для повторения: ${S.mistakes.length}</div></div></button>`:''}
+ <div class="sp"></div>
+ ${done?'<div class="t" style="text-align:center;color:var(--ok)">День пройден! Огонёк горит.</div><button class="sec" data-a="words">Мои слова</button>':`<button class="pri" data-a="${next}">${T&&(p.w||p.t||p.v)?'Продолжить':'Начать сегодняшний день'}</button>`}`}
+
+async function openWords(){V={view:'words',mode:'menu'};ensureToday();render()}
+async function addWords(){V={view:'words',mode:'learn',show:false};ensureToday();
+ if(!T.words.th||!T.words.pool.length){V.busy='Подбираю слова…';render();try{
+  if(!T.words.th){await needTheme(5);T.words.th=1;save()}
+  if(!T.words.pool.some(x=>!x.t))await needWords();
+  if(!T.words.mixed){mixPool();T.words.mixed=1;save()}
+ }catch(e){V.err=e.message||'Не получилось сгенерировать'}V.busy=null}render()}
+function allItems(){const it=T.words.items||[],have=new Set(it.map(w=>w.w));return[...T.words.learned.filter(w=>!have.has(w)).map(w=>({w,ipa:'',ru:'',ex:'',exru:''})),...it]}
+async function startReview(){
+ const miss=allItems().filter(w=>!w.ru).map(w=>w.w);
+ if(miss.length){V={view:'words',mode:'wload'};render();
+  try{const r=await gen(`Return ONLY a JSON array of objects {"w":"","ipa":"","ru":"","ex":"","exru":""} for exactly these English words, keeping the spelling: ${miss.join(', ')}. "ru" = short Russian translation, "ex" = one natural example sentence, "exru" = its Russian translation.`);
+   const it=(T.words.items=T.words.items||[]);arr(r).forEach(x=>{if(x&&x.w&&x.ru&&!it.some(y=>y.w===x.w))it.push(x)});save()}
+  catch(e){V={view:'words',mode:'list'};render();return}}
+ const q=allItems().filter(w=>w.ru);for(let i=q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[q[i],q[j]]=[q[j],q[i]]}
+ V={view:'words',mode:'review',q,n:q.length,show:false};render()}
+function startParaReview(){const q=(T.para||[]).slice();for(let i=q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[q[i],q[j]]=[q[j],q[i]]}V={view:'words',mode:'preview',q,n:q.length,show:false};render()}
+const idiomToday=()=>S.idioms.find(x=>x.date===TODAY());
+async function needIdiom(){const avoid=S.idioms.slice(0,200).map(x=>x.w).join('; ')||'(none)';let last;
+ for(let a=0;a<2;a++){try{
+  let r=await gen(`Return ONLY a JSON object {"w":"","ru":"","lit":"","ex":"","exru":""}: one common, useful English idiom (B1-B2, not offensive, used in everyday speech) with "ru" = its meaning in Russian, "lit" = what it literally says in Russian, "ex" = a natural grammatically correct example sentence, "exru" = its Russian translation. Do not use any of these idioms: ${avoid}.`);
+  if(Array.isArray(r))r=r[0];if(!r||!r.w||!r.ru)throw new Error('Не удалось получить идиому. Нажми «Повторить».');
+  r=await chk(r,'idiom entry');
+  if(S.idioms.some(i=>lc(i.w)===lc(r.w)))throw new Error('Идиома повторилась. Нажми «Повторить».');
+  S.idioms.unshift({date:TODAY(),w:String(r.w),ru:String(r.ru),lit:String(r.lit||''),ex:String(r.ex||''),exru:String(r.exru||'')});save();return
+ }catch(e){last=e}}throw last}
+async function openIdiom(){V={view:'words',mode:'idiom'};
+ if(!idiomToday()&&!H){V.busy='Подбираю идиому дня…';render();try{await needIdiom()}catch(e){V.err=e.message||'Ошибка'}V.busy=null}render()}
+function startReviewAll(){const m=new Map();for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('engday_')){try{(JSON.parse(localStorage.getItem(k)).words.items||[]).forEach(w=>{if(w.ru)m.set(w.w,w)})}catch(e){}}}
+ const q=[...m.values()];for(let i=q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[q[i],q[j]]=[q[j],q[i]]}
+ V={view:'words',mode:'review',q,n:q.length,show:false,all:true};render()}
+function wordsView(){
+ const L=T.words.learned.length;
+ if(V.mode==='idiom'){
+  if(V.busy)return shell(loading(V.busy),'Идиомы','wmenu');
+  if(V.err)return shell(errBox(V.err,'widiom'),'Идиомы','wmenu');
+  const t=idiomToday(),old=S.idioms.filter(x=>x!==t);
+  const full=x=>`<div class="mut">${esc(fmtD(x.date))}</div><div class="t" style="font-size:22px">${esc(x.w)}${SP(x.w)}</div><div style="color:var(--acc2);font-weight:700;font-size:18px">${esc(x.ru)}</div>${x.lit?`<div class="mut">Буквально: ${esc(x.lit)}</div>`:''}<div style="margin-top:6px">${esc(x.ex)}</div><div class="mut">${esc(x.exru)}</div>`;
+  return shell((t?`<div class="mut">Идиома дня</div><div class="card" style="flex-direction:column;align-items:stretch;gap:4px;padding:20px">${full(t)}</div>`:'<div class="mut">Сегодняшняя идиома ещё не получена.</div>')+
+   (old.length?`<div class="t" style="margin-top:8px">Прошлые идиомы</div>`+old.map(x=>`<div class="card" style="flex-direction:column;align-items:stretch;gap:4px">${full(x)}</div>`).join(''):''),'Идиомы','wmenu')}
+ if(V.mode==='preview'){
+  if(!V.q.length)return shell(`<div class="big">Все ${V.n} перефразов повторены</div><div class="sp"></div><button class="pri" data-a="prev">Повторить снова</button><button class="sec" data-a="wpara">К списку</button>`,'Повторение','wpara');
+  const p=V.q[0];
+  return shell(`<div class="mut" style="text-align:center">Осталось: ${V.q.length} из ${V.n}</div><div class="bar" style="margin-top:0"><i style="width:${pct(V.n-V.q.length,V.n)}%"></i></div>
+ <div style="position:relative"><button class="card" data-a="flip" style="flex-direction:column;justify-content:center;min-height:300px;text-align:center"><div class="big" style="margin:0">${esc(p.w)}</div>
+ ${V.show?`<div style="font-size:26px;font-weight:700;margin-top:16px;color:var(--acc2)">= ${esc((p.syn||[]).join(', '))}</div><div style="margin-top:12px;font-size:17px">${esc(p.ru)}</div><div class="mut" style="margin-top:4px">${esc(p.ex)}</div>`:'<div class="mut" style="margin-top:24px">Вспомни синонимы, потом нажми</div>'}</button>${SP(p.w,1)}</div>
+ <div class="sp"></div><div class="row"><button class="sec" data-a="ragain">Ещё раз</button><button class="ok" data-a="rknow">Помню</button></div>`,'Повторение','wpara')}
+ if(V.mode==='menu'){const c=(ic,t,s2,a)=>`<button class="card" data-a="${a}" style="min-height:96px"><div class="ico">${ic}</div><div style="flex:1"><div class="t" style="font-size:20px">${t}</div><div class="mut">${s2}</div></div></button>`;
+  return shell(c('Aa','Новые слова',`Сегодня: ${L}`,'wnew')+c('=','Перефразы',`Добавлено: ${(T.para||[]).length}`,'wpara')+c('“','Идиомы','Одна новая в день','widiom')+c('✓','Выученные',`Всего: ${S.known.length}`,'wknown')+c('↻','Все мои слова',`Повторить выученные за все дни`,'wall'),'Слова')}
+ if(V.mode==='known'){const ki=(S.knownItems||[]).filter(x=>S.known.includes(x.w)),hv=new Set(ki.map(x=>x.w)),old=S.known.filter(w=>!hv.has(w)),rows=[...ki.slice().reverse(),...old.slice().reverse().map(w=>({w,ru:''}))],sh=rows.slice(0,300);
+  return shell(`<div class="t" style="font-size:22px">Выученные</div><div class="mut">Всего: ${S.known.length}. Эти слова больше не появятся в новых. ↩ возвращает слово в изучение.</div>`+(sh.map(x=>`<div class="card" style="gap:10px"><div style="flex:1"><div class="t">${esc(x.w)}${SP(x.w)}</div>${x.ru?`<div class="mut">${esc(x.ru)}</div>`:''}</div><button class="back" data-a="unk" data-w="${esc(x.w)}" aria-label="Вернуть в изучение">↩</button></div>`).join('')||'<div class="mut">Пока пусто.</div>')+(rows.length>300?`<div class="mut">Показаны последние 300 из ${rows.length}.</div>`:''),'Выученные','wmenu')}
+ if(V.mode==='wload')return shell(loading('Готовлю карточки…'),'Повторение','wlist');
+ if(V.mode==='review'){
+  if(!V.q.length)return shell(`<div class="big">Все ${V.n} слов повторены</div><div class="sp"></div><button class="pri" data-a="${V.all?'wall':'rev'}">Повторить снова</button><button class="sec" data-a="${V.all?'wmenu':'wlist'}">К списку</button>`,'Повторение',V.all?'wmenu':'wlist');
+  const w=V.q[0];
+  return shell(`<div class="mut" style="text-align:center">Осталось: ${V.q.length} из ${V.n}</div><div class="bar" style="margin-top:0"><i style="width:${pct(V.n-V.q.length,V.n)}%"></i></div>
+ <div style="position:relative"><button class="card" data-a="flip" style="flex-direction:column;justify-content:center;min-height:300px;text-align:center"><div class="big" style="margin:0">${esc(w.w)}</div><div class="mut">${esc(w.ipa)}</div>
+ ${V.show?`<div style="font-size:24px;font-weight:700;margin-top:16px;color:var(--acc2)">${esc(w.ru)}</div><div style="margin-top:12px;font-size:17px">${esc(w.ex)}</div><div class="mut" style="margin-top:4px">${esc(w.exru)}</div>`:'<div class="mut" style="margin-top:24px">Вспомни перевод, потом нажми</div>'}</button>${SP(w.w,1)}</div>
+ <div class="sp"></div><div class="row"><button class="sec" data-a="ragain">Ещё раз</button><button class="ok" data-a="rknow">Помню</button></div>`,'Повторение',V.all?'wmenu':'wlist')}
+ if(V.mode==='learn'){
+  if(V.busy)return shell(loading(V.busy),'Слова','wlist');
+  if(V.err)return shell(errBox(V.err,'addw'),'Слова','wlist');
+  const w=T.words.pool[0];
+  if(!w)return shell(loading('Ещё слова…'),'Слова','wlist');
+  return shell(`<div class="mut" style="text-align:center">Выучено сегодня: ${L} · «Знаю» заменяет слово новым</div><div class="bar" style="margin-top:0"><i style="width:${pct(L,WORDS_GOAL)}%"></i></div>
+ <div style="position:relative"><button class="card" data-a="flip" style="flex-direction:column;justify-content:center;min-height:300px;text-align:center">${w.t?`<div class="mut" style="color:var(--acc2);margin-bottom:6px">★ Тема недели: ${esc(themeName())}</div>`:''}<div class="big" style="margin:0">${esc(w.w)}</div><div class="mut">${esc(w.ipa)}</div>
+ ${V.show?`<div style="font-size:24px;font-weight:700;margin-top:16px;color:var(--acc2)">${esc(w.ru)}</div><div style="margin-top:12px;font-size:17px">${esc(w.ex)}</div><div class="mut" style="margin-top:4px">${esc(w.exru)}</div>`:'<div class="mut" style="margin-top:24px">Нажми, чтобы увидеть перевод</div>'}</button>${SP(w.w,1)}</div>
+ <div class="sp"></div><div class="row"><button class="sec" data-a="know">Знаю</button><button class="pri" data-a="learn">Учу</button></div>`,'Слова','wlist')}
+  const tab=V.tab||'new';
+ if(tab==='para'){const P=T.para||[];
+  return shell(`<div class="t" style="font-size:22px">Перефразы</div><div class="mut">Одно и то же значение другими словами. Добавляй сколько хочешь.</div>`+
+  (P.map(p=>`<div class="card" style="flex-direction:column;align-items:stretch;gap:2px"><div class="t">${esc(p.w)}${SP(p.w)} <span style="color:var(--acc2)">= ${esc((p.syn||[]).join(', '))}</span></div><div class="mut">${esc(p.ru)}</div><div class="mut">${esc(p.ex)}</div></div>`).join('')||'<div class="mut">Пока пусто.</div>')+
+  (V.pbusy?loading('Подбираю перефразы…'):'')+(V.perr?`<div class="err">${esc(V.perr)}</div>`:'')+
+  fixBar(`<button class="${H?'pri':'sec'}" data-a="prev" ${P.length?'':'disabled'}>Повторить</button>${H?'':`<button class="pri" data-a="addp" ${V.pbusy?'disabled':''}>Добавить</button>`}`),'Слова','wmenu')}
+ const it=allItems();
+ const rc=w=>`<div class="card" style="flex-direction:column;align-items:stretch;gap:2px"><div style="display:flex;justify-content:space-between;gap:12px"><div class="t">${esc(w.w)} <span class="mut">${esc(w.ipa)}</span>${SP(w.w)}</div><div style="color:var(--acc2);font-weight:700;text-align:right">${esc(w.ru)}</div></div><div class="mut">${esc(w.ex)}</div></div>`,th=it.filter(x=>x.t),mn=it.filter(x=>!x.t),sec=(h,l,e)=>`<div class="t" style="margin-top:10px">${h}</div>`+(l.length?l.map(rc).join(''):`<div class="mut">${e}</div>`),
+  rows=sec(`<span style="color:var(--acc2)">★ Тема недели: ${esc(themeName())}</span> · ${th.length} из 5`,th,'Тематические слова появятся здесь.')+sec(`Основные · ${mn.length} из 15`,mn,'Основные слова появятся здесь.');
+ return shell(`<div class="t" style="font-size:22px">Слова сегодня: ${L}</div><div class="bar" style="margin-top:0"><i style="width:${pct(L,WORDS_GOAL)}%"></i></div><div class="mut">Цель дня: ${WORDS_GOAL}${L>=WORDS_GOAL?' · выполнена':''}. Добавляй новые слова сколько хочешь.</div>${rows}${fixBar(`<button class="${H?'pri':'sec'}" data-a="rev" ${L?'':'disabled'}>Повторить</button>${H?'':'<button class="pri" data-a="addw">Новые слова</button>'}`)}`,'Слова','wmenu')}
+async function needPara(){
+ const avoid=S.seenPara.slice(-250).join(', ')||'(none)';
+ let r=await gen(`Return ONLY a JSON array of 10 objects {"w":"angry","syn":["cross","furious"],"ru":"злой","ex":"She was angry. = She was cross."}: common English words or short phrases (B1-B2) each with 2-3 synonyms or paraphrases of exactly the same meaning, "ru" = Russian translation of the meaning, "ex" = one grammatically correct example showing the word and a paraphrase. Exactly this mix: 4 adjectives, 3 nouns, 2 verbs, 1 everyday phrase, shuffled in random order (each synonym must be the same part of speech as its headword). Never use these headwords: ${avoid}.`);
+ r=await chk(arr(r).filter(x=>x&&typeof x==='object'),'synonym sets; every synonym must truly share the headword meaning and part of speech');
+ const have=new Set(S.seenPara.map(lc)),ok=[];
+ for(const x of r){const w=String(x.w||x.word||'').trim(),syn=[].concat(x.syn||x.synonyms||[]).map(z=>String(z).trim()).filter(z=>z&&lc(z)!==lc(w));
+  if(!w||!syn.length||!x.ru||have.has(lc(w)))continue;have.add(lc(w));ok.push({w,syn,ru:String(x.ru),ex:String(x.ex||'')})}
+ if(!ok.length)throw new Error('Не удалось получить перефразы. Нажми ещё раз.');
+ T.para=(T.para||[]);T.para.unshift(...ok);S.seenPara.push(...ok.map(x=>x.w));save()}
+async function addPara(){V.pbusy=1;V.perr=null;render();try{await needPara()}catch(e){V.perr=e.message||'Ошибка'}V.pbusy=0;render()}
+function addKnown(w){const a=(S.knownItems=S.knownItems||[]);if(!a.some(x=>x.w===w.w))a.push({w:w.w,ru:w.ru||'',ipa:w.ipa||'',ex:w.ex||'',exru:w.exru||'',p:w.p||'',t:w.t||0})}
+async function wordAct(known){const w=T.words.pool.shift();if(!w)return;
+ const kd=x=>x.t?'t':x.p,k=kd(w);
+ if(known&&k){const i=T.words.pool.findIndex(x=>kd(x)===k);
+  if(i>0)T.words.pool.unshift(T.words.pool.splice(i,1)[0]);
+  else if(i<0){S.known.push(w.w);addKnown(w);S.seenWords.push(w.w);V.show=false;save();V.busy='Подбираю замену…';render();
+   try{await(k==='t'?needTheme(1):needWords(w.p));const j=T.words.pool.findIndex(x=>kd(x)===k);if(j>0)T.words.pool.unshift(T.words.pool.splice(j,1)[0])}catch(e){V.err=e.message}V.busy=null;render();return}}
+ (known?S.known:S.learning).push(w.w);if(known)addKnown(w);S.seenWords.push(w.w);
+ if(!known){T.words.learned.push(w.w);(T.words.items=T.words.items||[]).push(w)}
+ V.show=false;save();
+ if(checkDay())V.celebrate=true;
+ if(T.words.pool.filter(x=>!x.t).length<2&&!V.busy){render();try{await needWords()}catch(e){if(!T.words.pool.length)V.err=e.message}}
+ render()}
+
+function textsView(){
+ if(V.busy)return shell(loading(V.busy),'Тексты');
+ if(V.err)return shell(errBox(V.err,'texts'),'Тексты');
+ if(!T.texts)return shell(loading('Загрузка…'),'Тексты');
+ return shell(T.texts.map((x,i)=>`<button class="card" data-a="read" data-i="${i}"><div class="ico">${x.done?'✓':i+1}</div><div style="flex:1"><div class="t">${esc(x.title)}</div><div class="mut">Уровень ${esc(x.level||'B1')} · ~5 минут · 5 вопросов${x.done?` · ${x.score}/5`:''}</div></div></button>`).join(''),'Тексты')}
+
+const SPL=[['A2','very simple everyday topic; short, easy questions about the speaker\'s own life, habits, likes; present and past simple only'],['A2-B1+','familiar topic; questions asking to describe experiences, give reasons and compare; B1 grammar with some B1+ vocabulary'],['B2','more abstract topic; questions asking for opinions, arguments, hypotheticals and discussion of pros and cons; B2 vocabulary']];
+async function needSpeak(){const avoid=S.seenSpeak.slice(-60).join('; ')||'(none)';let last;
+ for(let a=0;a<2;a++){try{
+  let r=await gen(`Create 3 speaking cards for a Russian-speaking English learner who practises speaking aloud. Return ONLY JSON {"cards":[{"level":"","topic":"","topic_ru":"","qs":["","",""],"phr":[{"en":"","ru":""}]}]} with exactly 3 cards in this order. ${SPL.map((x,i)=>`Card ${i+1}: level "${x[0]}": ${x[1]}.`).join(' ')} Each card has a fresh specific "topic" (English, 2-4 words) with its Russian name "topic_ru", exactly 3 speaking questions "qs" that get a little harder one after another and need answers of several sentences, and 4 useful phrases or sentence starters "phr" that fit the topic and level (English with Russian translation). All English must be natural and grammatically correct. Do not reuse these topics: ${avoid}.`);
+  r=await chk(r,'speaking cards');
+  const c=arr(r.cards||r);if(c.length<3)throw 0;
+  const out=c.slice(0,3).map((x,i)=>({level:SPL[i][0],topic:String(x.topic||'').trim(),topic_ru:String(x.topic_ru||'').trim(),qs:[].concat(x.qs||[]).map(q=>String(q).trim()).filter(Boolean).slice(0,3),phr:[].concat(x.phr||[]).filter(p=>p&&p.en).map(p=>({en:String(p.en),ru:String(p.ru||'')})).slice(0,4),done:[false,false,false]}));
+  if(out.some(x=>!x.topic||x.qs.length<3||S.seenSpeak.map(lc).includes(lc(x.topic))))throw 0;
+  T.speak=out;S.seenSpeak.push(...out.map(x=>x.topic));save();return
+ }catch(e){last=e}}throw new Error('Не удалось получить карточки. Нажми «Повторить».')}
+async function openSpeak(){V={view:'speak'};ensureToday();render();
+ if(!T.speak&&!H){V.busy='Готовлю карточки для говорения…';render();try{await needSpeak()}catch(e){V.err=e.message||'Не получилось сгенерировать'}V.busy=null;render()}}
+function speakView(){
+ if(V.busy)return shell(loading(V.busy),'Говорение');
+ if(V.err)return shell(errBox(V.err,'speak'),'Говорение');
+ if(!T.speak)return shell('<div class="mut">В этот день карточек нет.</div>','Говорение');
+ return shell(`<div class="mut">Отвечай вслух на каждый вопрос, хотя бы 3-4 предложения. Можно записать ответ голосом.</div>`+T.speak.map((x,i)=>{const n=x.done.filter(Boolean).length;return `<button class="card" data-a="spk" data-i="${i}"><div class="ico">${n===3?'✓':i+1}</div><div style="flex:1"><div class="t">${esc(x.topic)}</div><div class="mut">${esc(x.topic_ru)} · ${esc(x.level)} · ${n} из 3 вопросов</div></div></button>`}).join(''),'Говорение')}
+function spView(){const x=T.speak[V.i];V.tr=V.tr||{};
+ return shell(`<div class="mut">Уровень ${esc(x.level)}</div><div class="t" style="font-size:24px">${esc(x.topic)}</div><div class="mut">${esc(x.topic_ru)}</div>`+
+ x.qs.map((q,j)=>`<div class="card" style="flex-direction:column;align-items:stretch;gap:10px"><div class="t" style="font-weight:600">${j+1}. ${esc(q)}${SP(q)}</div>${V.tr[j]?`<div class="mut">Ты сказал(а): ${esc(V.tr[j])}</div>`:''}<div class="row"><button class="sec" data-a="mic" data-q="${j}" style="min-height:44px;font-size:15px">${V.rec===j?'■ Стоп':'🎤 Ответить голосом'}</button><button class="${x.done[j]?'ok':'sec'}" data-a="sdone" data-q="${j}" style="min-height:44px;font-size:15px">${x.done[j]?'✓ Готово':'Отметить'}</button></div></div>`).join('')+
+ `<div class="t" style="margin-top:8px">Полезные фразы</div>`+x.phr.map(p=>`<div class="card" style="flex-direction:column;align-items:stretch;gap:2px"><div class="t" style="font-weight:600">${esc(p.en)}${SP(p.en)}</div><div class="mut">${esc(p.ru)}</div></div>`).join(''),'Говорение','speak')}
+let REC=null;
+function micToggle(j){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Голосовой ввод не поддерживается в этом браузере. Открой в Chrome.');return}
+ if(REC){try{REC.stop()}catch(e){}return}
+ const r=new SR();REC=r;r.lang='en-US';r.interimResults=true;r.continuous=true;V.rec=j;V.tr=V.tr||{};
+ r.onresult=e=>{let t='';for(let k=0;k<e.results.length;k++)t+=e.results[k][0].transcript+' ';V.tr[j]=t.trim();if(V.view==='sp')render()};
+ r.onend=()=>{REC=null;V.rec=null;if(V.view==='sp')render()};r.onerror=()=>{REC=null;V.rec=null;if(V.view==='sp')render()};
+ try{r.start()}catch(e){REC=null;V.rec=null}render()}
+async function openTexts(){V={view:'texts'};ensureToday();if(!H&&T.texts&&!T.texts[0].level&&!T.texts.some(x=>x.done))T.texts=null;render();
+ if(!T.texts){V.busy='Пишу тексты… это до минуты';render();try{await needTexts()}catch(e){V.err=e.message||'Не получилось сгенерировать'}V.busy=null;render()}}
+function readView(){const x=T.texts[V.i];
+ return shell(`<div class="mut">Уровень ${esc(x.level||'B1')}</div><div class="t" style="font-size:24px">${esc(x.title)}</div><div class="read">${x.text.split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join('')}</div><button class="pri" data-a="startq">К вопросам</button>`,'Текст '+(V.i+1))}
+function startQuiz(items,kind,i){Q={items,i:0,sel:null,score:0,kind,idx:i};V={view:'quiz'};render()}
+function quizView(){
+ if(Q.i>=Q.items.length){return shell(`<div class="big">${Q.score} из ${Q.items.length}</div><div class="mut" style="text-align:center">${Q.score>=4?'Отлично!':Q.score>=3?'Неплохо, продолжай.':'Перечитай и попробуй снова завтра.'}</div><div class="sp"></div><button class="pri" data-a="qdone">Готово</button>`,'Результат')}
+ const q=Q.items[Q.i];
+ return shell(`<div class="mut">Вопрос ${Q.i+1} из ${Q.items.length}</div><div class="t" style="font-size:21px">${esc(q.q)}</div>
+ ${q.options.map((o,k)=>`<button class="opt ${Q.sel!=null?(k===q.answer?'g':k===Q.sel?'r':''):''}" data-a="pick" data-k="${k}" ${Q.sel!=null?'disabled style="opacity:1"':''}>${esc(o)}</button>`).join('')}
+ ${Q.sel!=null?`<div class="mut" style="font-size:15px">${esc(q.why)}</div><button class="pri" data-a="qnext">${Q.i+1<Q.items.length?'Дальше':'Результат'}</button>`:''}`,Q.kind==='text'?'Вопросы к тексту':Q.kind==='mist'?'Работа над ошибками':'Вопросы к ролику')}
+
+function listenView(){
+ if(V.err)return shell(errBox(V.err,'listen'),'Слушание');
+ if(V.busy)return shell(loading(V.busy),'Слушание');
+ if(!T.videos)return shell(loading('Загрузка…'),'Слушание');
+ return shell(`<div class="mut">Три ролика на сегодня: посмотри, потом ответь на вопросы по теме.</div>`+T.videos.map((v,i)=>`<div class="card" style="flex-direction:column;align-items:stretch"><div class="mut">${esc(CH[v.ch])}${v.done?` · ${v.score}/5`:''}</div><div class="t">${esc(v.title)}</div>
+ <div class="row"><a class="btn sec" style="min-height:46px;font-size:15px" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener" data-a="opened" data-i="${i}">Смотреть</a>
+ <button class="${v.done?'ok':'pri'}" style="min-height:46px;font-size:15px" data-a="vq" data-i="${i}" ${v.opened||v.done||v.qs?'':'disabled'}>${v.done?'Пройдено':'Вопросы'}</button></div></div>`).join(''),'Слушание')}
+async function openListen(){V={view:'listen'};ensureToday();render();
+ if(!T.videos){try{pickVideos(VIDEOS)}catch(e){V.err='Не загрузился список роликов'}render()}}
+async function videoQ(i){const v=T.videos[i];if(v.done)return;
+ if(!v.qs){V.busy='Готовлю вопросы…';render();
+  try{let r=await gen(`A learner watched the YouTube video "${v.title}" from the English-learning channel "${CH[v.ch]}". You cannot see the video. Write 5 multiple-choice questions (4 options, one correct) that check English language and topic knowledge related to the video's title: key vocabulary, phrases, and general facts about the topic. Never ask about specific details of the video you cannot know. 4 distinct options each, exactly one correct, "answer" = index 0-3. Return ONLY JSON: {${QFMT}}.`);
+   r=await chk(r,'quiz');const qs=vq(r.questions);if(qs.length<4)throw new Error('Вопросы получились неполными. Нажми «Повторить».');
+   v.qs=qs.slice(0,5).map(shuffleQ);save()}catch(e){V.busy=null;V.err=e.message||'Ошибка';render();return}V.busy=null}
+ startQuiz(v.qs,'video',i)}
+
+const fmtD=d=>new Date(d+'T00:00:00').toLocaleDateString('ru',{weekday:'short',day:'numeric',month:'long'});
+function histView(){const l=S.dayIdx.filter(d=>d!==TODAY()).sort().reverse();
+ return shell(`<button class="card" data-a="stats"><div class="ico">▮</div><div style="flex:1"><div class="t">Статистика</div><div class="mut">Слова, серия, тексты</div></div></button><div class="t" style="font-size:22px">Прошлые дни</div>`+(l.length?l.map(d=>`<button class="card" data-a="openday" data-d="${d}"><div class="ico">${esc(d.slice(8))}</div><div style="flex:1"><div class="t">${esc(fmtD(d))}</div><div class="mut">Открыть слова, тексты и ролики</div></div></button>`).join(''):'<div class="mut">Пока нет прошлых дней. Они появятся после первого дня занятий.</div>'),'История','home')}
+function dayHome(){const p=prog();
+ const row=(ic,t,s2,a,ok)=>`<button class="card" data-a="${a}" ${ok?'':'disabled'}><div class="ico">${ic}</div><div style="flex:1"><div class="t">${t}</div><div class="mut">${s2}</div></div></button>`;
+ return shell(`<div class="t" style="font-size:22px">${esc(fmtD(T.date))}</div>`+
+ row('Aa','Слова',`Выучено: ${T.words.learned.length}`,'words',T.words.learned.length>0)+
+ row('¶','Тексты',T.texts?`${p.t} из 3 пройдено`:'нет',  'texts',!!T.texts)+
+ row('▶','Слушание',T.videos?`${p.v} из 3 пройдено`:'нет','listen',!!T.videos)+
+ row('🎤','Говорение',T.speak?`${p.s} из 3 пройдено`:'нет','speak',!!T.speak),'История','hist')}
+async function openDay(d){let o=null;try{o=JSON.parse(localStorage.getItem('engday_'+d)||'null')}catch(e){}
+ if(!o){V={view:'hist'};render();return}
+ H=true;T=o;V={view:'dayhome'};render()}
+const TH=()=>{try{return JSON.parse(localStorage.getItem('engtheme')||'{}')}catch(e){return{}}};
+function applyTheme(){const t=TH(),st=document.documentElement.style;t.bg?st.setProperty('--bg',t.bg):st.removeProperty('--bg');t.ink?st.setProperty('--ink',t.ink):st.removeProperty('--ink');document.body.style.background=t.bg||''}
+function setTh(k,v){const t=TH();if(v)t[k]=v;else delete t[k];try{localStorage.setItem('engtheme',JSON.stringify(t))}catch(e){}applyTheme()}
+const BGS=['#0F0F12','#000000','#14213D','#1B2A1F','#FFFFFF','#F6F0E4'],INKS=['#F4F4F5','#FFFFFF','#FFD23F','#8FE3B0','#111111','#2A2118'];
+const sw=(a,l)=>l.map(c=>`<button data-a="${a}" data-c="${c}" aria-label="${c}" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:${c};border:2px solid var(--mut)"></button>`).join('');
+
+/* ===== Google Drive sync (appDataFolder) ===== */
+const GID=()=>localStorage.getItem('enggid')||'',GAPI='https://www.googleapis.com';
+let gTok=null,gExp=0,gFile=null,gT=0,GS='';
+function loadGsi(){return new Promise((ok,no)=>{if(window.google&&google.accounts&&google.accounts.oauth2)return ok();const e=document.createElement('script');e.src='https://accounts.google.com/gsi/client';e.onload=ok;e.onerror=()=>no(new Error('Нет доступа к Google. Проверь интернет.'));document.head.appendChild(e)})}
+function gAuth(silent){return loadGsi().then(()=>new Promise((res,rej)=>{const c=google.accounts.oauth2.initTokenClient({client_id:GID(),scope:GAPI+'/auth/drive.appdata',prompt:silent?'none':'',callback:x=>{if(x.access_token){gTok=x.access_token;gExp=Date.now()+(x.expires_in-90)*1000;try{localStorage.setItem('enggon','1')}catch(e){}res()}else rej(new Error(x.error||'Вход не выполнен'))},error_callback:x=>rej(new Error(x.type||'Вход не выполнен'))});c.requestAccessToken()}))}
+async function gF(u,o){o=o||{};o.headers=Object.assign({Authorization:'Bearer '+gTok},o.headers||{});const r=await fetch(u,o);if(r.status===401){gTok=null;throw new Error('Нужно войти заново')}if(!r.ok)throw new Error('Google Drive: '+r.status);return r}
+async function gPull(){const l=await(await gF(GAPI+"/drive/v3/files?spaces=appDataFolder&q="+encodeURIComponent("name='engdaily.json'")+"&fields=files(id)")).json();if(!l.files.length){gFile=null;return null}gFile=l.files[0].id;return await(await gF(GAPI+'/drive/v3/files/'+gFile+'?alt=media')).json()}
+async function gPush(o){const body=JSON.stringify(o);if(gFile){await gF(GAPI+'/upload/drive/v3/files/'+gFile+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body});return}
+ const b='xx'+Date.now();const m=`--${b}\r\nContent-Type: application/json\r\n\r\n{"name":"engdaily.json","parents":["appDataFolder"]}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${b}--`;
+ const j=await(await gF(GAPI+'/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:m})).json();gFile=j.id}
+function snap(){const days={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('engday_'))days[k]=localStorage.getItem(k)}return{S:localStorage.getItem('engdaily1'),days,theme:localStorage.getItem('engtheme')}}
+const U=(a,b)=>[...new Set([...(a||[]),...(b||[])].map(x=>typeof x==='string'?x:JSON.stringify(x)))].map(x=>{try{return JSON.parse(x)}catch(e){return x}});
+function mergeS(a,b){const n=(a.ts||0)>=(b.ts||0)?a:b,o=n===a?b:a,m=Object.assign({},n);
+ ['seenWords','seenVideos','seenTitles','seenPara','seenSpeak','dayIdx'].forEach(k=>m[k]=[...new Set([...(n[k]||[]),...(o[k]||[])])]);
+ m.known=[...new Set([...(n.known||[]),...(o.known||[])])];{const z=new Set();m.knownItems=[...(o.knownItems||[]),...(n.knownItems||[])].filter(x=>x&&x.w&&m.known.includes(x.w)&&!z.has(x.w)&&z.add(x.w))}m.learning=[...new Set([...(n.learning||[]),...(o.learning||[])])].filter(w=>!m.known.includes(w));
+ const seen=new Set();m.idioms=[...(n.idioms||[]),...(o.idioms||[])].filter(i=>i&&i.w&&!seen.has(lc(i.w))&&seen.add(lc(i.w)));
+ m.hist=U(n.hist,o.hist);m.best=Math.max(n.best||0,o.best||0);m.ts=Date.now();return m}
+const dScore=t=>{try{const o=JSON.parse(t);return(o.words&&o.words.learned.length||0)+(o.texts||[]).filter(x=>x.done).length+(o.videos||[]).filter(x=>x.done).length+(o.doneAll?50:0)}catch(e){return-1}};
+async function gSync(){if(!gTok||Date.now()>gExp)throw new Error('Нужно войти заново');save();const rem=await gPull();
+ if(rem&&rem.S){const loc=JSON.parse(localStorage.getItem('engdaily1')||'{}'),ms=mergeS(loc,JSON.parse(rem.S));localStorage.setItem('engdaily1',JSON.stringify(ms));
+  Object.entries(rem.days||{}).forEach(([k,v])=>{const lv=localStorage.getItem(k);if(!lv||dScore(v)>dScore(lv))localStorage.setItem(k,v)});
+  if(rem.theme&&!localStorage.getItem('engtheme'))localStorage.setItem('engtheme',rem.theme);applyTheme();loadLocal()}
+ await gPush(snap());GS='Синхронизировано '+new Date().toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})}
+function gPushSoon(){if(!gTok||Date.now()>gExp)return;clearTimeout(gT);gT=setTimeout(()=>gPush(snap()).then(()=>{GS='Синхронизировано '+new Date().toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})}).catch(()=>{GS='Не удалось синхронизировать'}),3000)}
+function gStart(){if(GID()&&localStorage.getItem('enggon')){gAuth(true).then(gSync).then(()=>render()).catch(()=>{GS='Нажми «Войти через Google» в настройках'})}}
+function exportAll(){save();const days={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('engday_'))days[k]=localStorage.getItem(k)}
+ const b=new Blob([JSON.stringify({S:localStorage.getItem('engdaily1'),days,theme:localStorage.getItem('engtheme')})],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='english-daily-backup-'+TODAY()+'.json';document.body.appendChild(a);a.click();a.remove()}
+function importAll(f){const rd=new FileReader();rd.onload=()=>{try{const o=JSON.parse(rd.result);if(!o.S)throw 0;localStorage.setItem('engdaily1',o.S);Object.entries(o.days||{}).forEach(([k,v])=>localStorage.setItem(k,v));if(o.theme)localStorage.setItem('engtheme',o.theme);applyTheme();loadLocal();V={view:'home'};render();alert('Прогресс загружен')}catch(e){alert('Файл не подходит')}};rd.readAsText(f)}
+function cfgView(){const c=CFG(),p=c.provider||'gemini',th=TH();
+ return shell(`<div class="t" style="font-size:22px">Настройки генерации</div><div class="mut">Ключ хранится только на этом устройстве. Слова, тексты и вопросы генерирует выбранный сервис, не Claude.</div>
+ <label class="mut">Сервис<select id="cp"><option value="gemini" ${p==='gemini'?'selected':''}>Google Gemini (бесплатный ключ)</option><option value="openrouter" ${p==='openrouter'?'selected':''}>OpenRouter</option></select></label>
+ <label class="mut">API-ключ<input id="ck" type="password" autocomplete="off" value="${esc(c.key||'')}" placeholder="вставь ключ"></label>
+ <label class="mut">Модель (необязательно)<input id="cm" value="${esc(c.model||'')}" placeholder="${esc(DEFM[p])}"></label>
+ <div class="mut" style="font-size:13px">Gemini: ключ создаётся бесплатно на aistudio.google.com/apikey. OpenRouter: openrouter.ai/keys.</div>
+ <div class="t" style="margin-top:8px">Оформление</div>
+ <label class="mut">Цвет фона<input id="tb" type="color" value="${esc(th.bg||'#0F0F12')}"></label><div class="row" style="flex-wrap:wrap;justify-content:flex-start;gap:10px">${sw('setbg',BGS)}</div>
+ <label class="mut">Цвет букв<input id="ti" type="color" value="${esc(th.ink||'#F4F4F5')}"></label><div class="row" style="flex-wrap:wrap;justify-content:flex-start;gap:10px">${sw('setink',INKS)}</div>
+ <button class="sec" data-a="thr">Сбросить цвета</button>
+ <div class="t" style="margin-top:8px">Аккаунт Google</div><div class="mut">Прогресс хранится в скрытой папке твоего Google Drive и подтягивается на любом устройстве. Нужен Client ID (инструкция в чате).</div>
+ <label class="mut">Google Client ID<input id="gid" autocomplete="off" value="${esc(GID())}" placeholder="123-abc.apps.googleusercontent.com"></label>
+ <div class="row"><button class="pri" data-a="gin">Войти через Google</button>${localStorage.getItem('enggon')?'<button class="sec" data-a="gout">Выйти</button>':''}</div>
+ <div class="mut">${esc(GS||(gTok?'Подключено':'Не подключено'))}</div>
+ <div class="t" style="margin-top:8px">Резервная копия</div><div class="mut">Если очистить данные браузера, прогресс пропадёт. Сохрани файл и при необходимости загрузи обратно.</div>
+ <button class="sec" data-a="exp">Сохранить прогресс в файл</button>
+ <label class="mut">Загрузить прогресс из файла<input id="imp" type="file" accept="application/json,.json"></label>
+ <div class="sp"></div><button class="pri" data-a="cfgsave">Сохранить</button>`,'Настройки','home')}
+function statsView(){let tw=0,tt=0;const rows=S.dayIdx.slice().sort().map(d=>{let o=null;try{o=JSON.parse(localStorage.getItem('engday_'+d))}catch(e){}const w=o?o.words.learned.length:0,t=o&&o.texts?o.texts.filter(x=>x.done).length:0;tw+=w;tt+=t;return{d,w,t}}).slice(-14);
+ const mx=Math.max(1,...rows.map(x=>x.w)),st=(n,l)=>`<div class="card" style="flex-direction:column;align-items:flex-start;gap:0"><div style="font-size:30px;font-weight:800">${n}</div><div class="mut">${l}</div></div>`;
+ return shell(`<div class="t" style="font-size:22px">Статистика</div><div class="row">${st(S.streak,'дней подряд')}${st(S.best,'рекорд')}</div><div class="row">${st(S.learning.length,'слов выучено')}${st(S.known.length,'слов уже знал')}</div><div class="row">${st(S.hist.length,'дней пройдено')}${st(tt,'текстов прочитано')}</div>
+ <div class="t" style="margin-top:8px">Слов по дням</div><div style="display:flex;align-items:flex-end;gap:6px;height:130px">${rows.map(x=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><div class="mut" style="font-size:11px">${x.w}</div><div style="width:100%;border-radius:6px 6px 0 0;background:var(--acc);height:${Math.round(80*x.w/mx)}px;min-height:2px"></div><div class="mut" style="font-size:11px">${x.d.slice(8)}</div></div>`).join('')||'<div class="mut">Пока нет данных.</div>'}</div>`,'Статистика','hist')}
+function winView(){return `<div class="hero" style="padding-top:60px">${FL(140,'#FF5A36')}<b>${S.streak}</b><div class="big" style="margin-top:12px">Огонёк горит!</div><div class="mut" style="font-size:16px;text-align:center;margin-top:8px">День пройден. Возвращайся завтра, чтобы не потерять серию.</div></div><div class="sp"></div><button class="pri" data-a="home">На главную</button>`}
+
+function render(){const a=document.getElementById('app');
+ if(V.celebrate){V.celebrate=false;V={view:'win'}}
+ const m={stats:statsView,cfg:cfgView,hist:histView,dayhome:dayHome,home:home,words:wordsView,texts:textsView,read:readView,quiz:quizView,listen:listenView,win:winView,speak:speakView,sp:spView};
+ a.innerHTML=(m[V.view]||home)();window.scrollTo(0,0)}
+
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,i=+el.dataset.i;
+ if(a==='say'){say(el.dataset.t);return}
+ if(a==='home'){H=false;T=S.today;V={view:'home'};render()}
+ else if(a==='setbg'){setTh('bg',el.dataset.c);render()}else if(a==='setink'){setTh('ink',el.dataset.c);render()}else if(a==='thr'){setTh('bg');setTh('ink');render()}
+ else if(a==='exp')exportAll();else if(a==='mist')startQuiz(S.mistakes.slice(0,10),'mist',0);else if(a==='stats'){V={view:'stats'};render()}else if(a==='wall')startReviewAll();
+ else if(a==='cfg'){V={view:'cfg'};render()}
+ else if(a==='gin'){const v=document.getElementById('gid').value.trim();if(!/\.apps\.googleusercontent\.com$/.test(v)){alert('Вставь Client ID вида ...apps.googleusercontent.com');return}try{localStorage.setItem('enggid',v)}catch(e){}GS='Вход…';render();gAuth(false).then(gSync).then(()=>{V={view:'cfg'};render()}).catch(e=>{GS='Ошибка: '+e.message;V={view:'cfg'};render()})}
+ else if(a==='gout'){try{localStorage.removeItem('enggon')}catch(e){}if(gTok&&window.google)try{google.accounts.oauth2.revoke(gTok)}catch(e){}gTok=null;GS='';V={view:'cfg'};render()}
+ else if(a==='cfgsave'){const o={provider:document.getElementById('cp').value,key:document.getElementById('ck').value.trim(),model:document.getElementById('cm').value.trim()};try{localStorage.setItem('engcfg',JSON.stringify(o))}catch(e){}V={view:'home'};render()}
+ else if(a==='hist'){H=false;T=S.today;V={view:'hist'};render()}
+ else if(a==='dayhome'){V={view:'dayhome'};render()}
+ else if(a==='openday')openDay(el.dataset.d);
+ else if(a==='words')openWords();else if(a==='texts')openTexts();else if(a==='listen')openListen();else if(a==='speak')openSpeak();
+ else if(a==='spk'){V={view:'sp',i};render()}
+ else if(a==='mic')micToggle(+el.dataset.q);
+ else if(a==='sdone'){const x=T.speak[V.i],q=+el.dataset.q;x.done[q]=!x.done[q];save();render()}
+ else if(a==='wnew'){V={view:'words',mode:'list',tab:'new'};render()}else if(a==='wpara'){V={view:'words',mode:'list',tab:'para'};render()}else if(a==='widiom')openIdiom();
+ else if(a==='wknown'){V={view:'words',mode:'known'};render()}
+ else if(a==='unk'){const w=el.dataset.w,it=(S.knownItems||[]).find(x=>x.w===w);S.known=S.known.filter(x=>x!==w);S.knownItems=(S.knownItems||[]).filter(x=>x.w!==w);S.seenWords=S.seenWords.filter(x=>x!==w);if(it){ensureToday();T.words.pool.unshift(Object.assign({},it))}save();render()}
+ else if(a==='wmenu'){V={view:'words',mode:'menu'};render()}else if(a==='addp')addPara();
+ else if(a==='prev')startParaReview();
+ else if(a==='rev')startReview();else if(a==='rknow'){V.q.shift();V.show=false;render()}else if(a==='ragain'){V.q.push(V.q.shift());V.show=false;render()}
+ else if(a==='addw')addWords();else if(a==='wlist'){V={view:'words',mode:'list'};render()}
+ else if(a==='flip'){V.show=!V.show;render()}
+ else if(a==='know')wordAct(true);else if(a==='learn')wordAct(false);
+ else if(a==='read'){V={view:'read',i};render()}
+ else if(a==='startq'){const x=T.texts[V.i];startQuiz(x.questions,'text',V.i)}
+ else if(a==='pick'&&Q.sel==null){Q.sel=+el.dataset.k;const q=Q.items[Q.i];if(Q.sel===q.answer){Q.score++;q.ok=true}else if(Q.kind!=='mist'&&!S.mistakes.some(m=>m.q===q.q)){S.mistakes.push({q:q.q,options:q.options,answer:q.answer,why:q.why});S.mistakes=S.mistakes.slice(-100);save()}render()}
+ else if(a==='qnext'){Q.i++;Q.sel=null;render()}
+ else if(a==='qdone'){if(Q.kind==='mist'){S.mistakes=S.mistakes.filter(m=>!m.ok);save();Q=null;V={view:'home'};render();return}const kind=Q.kind,idx=Q.idx,o=kind==='text'?T.texts[idx]:T.videos[idx];o.done=true;o.score=Q.score;save();Q=null;
+   if(checkDay())V={view:'win'};else V={view:kind==='text'?'texts':'listen'};render()}
+ else if(a==='opened'){T.videos[i].opened=true;save();setTimeout(render,300)}
+ else if(a==='vq')videoQ(i)});
+
+document.addEventListener('change',e=>{if(e.target.id==='imp'&&e.target.files[0])importAll(e.target.files[0])});
+document.addEventListener('input',e=>{if(e.target.id==='tb')setTh('bg',e.target.value);if(e.target.id==='ti')setTh('ink',e.target.value)});
+applyTheme();loadLocal();render();gStart();
+window.addEventListener('error',e=>{try{e.preventDefault()}catch(_){}});window.addEventListener('unhandledrejection',e=>{try{e.preventDefault()}catch(_){}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&gTok&&Date.now()<gExp&&!H)gSync().then(()=>{if(V.view==='home')render()}).catch(()=>{})});
+</script>
+</body>
+</html>
