@@ -359,9 +359,14 @@ const sw=(a,l)=>l.map(c=>`<button data-a="${a}" data-c="${c}" aria-label="${c}" 
 /* ===== Google Drive sync (appDataFolder) ===== */
 const GID=()=>localStorage.getItem('enggid')||'510338170674-ifcu4vk5hq0brh1k8s0ks0hpfvataee6.apps.googleusercontent.com',GAPI='https://www.googleapis.com';
 let gTok=null,gExp=0,gFile=null,gT=0,GS='';
-function loadGsi(){return new Promise((ok,no)=>{if(window.google&&google.accounts&&google.accounts.oauth2)return ok();const e=document.createElement('script');e.src='https://accounts.google.com/gsi/client';e.onload=ok;e.onerror=()=>no(new Error('Нет доступа к Google. Проверь интернет.'));document.head.appendChild(e)})}
-function gAuth(silent){return loadGsi().then(()=>new Promise((res,rej)=>{const c=google.accounts.oauth2.initTokenClient({client_id:GID(),scope:GAPI+'/auth/drive.appdata',prompt:silent?'none':'',callback:x=>{if(x.access_token){gTok=x.access_token;gExp=Date.now()+(x.expires_in-90)*1000;try{localStorage.setItem('enggon','1')}catch(e){}res()}else rej(new Error(x.error||'Вход не выполнен'))},error_callback:x=>rej(new Error(x.type||'Вход не выполнен'))});c.requestAccessToken()}))}
-async function gF(u,o){o=o||{};o.headers=Object.assign({Authorization:'Bearer '+gTok},o.headers||{});const r=await fetch(u,o);if(r.status===401){gTok=null;throw new Error('Нужно войти заново')}if(!r.ok)throw new Error('Google Drive: '+r.status);return r}
+function gLoadTok(){try{const o=JSON.parse(localStorage.getItem('engtok')||'null');if(o&&o.exp>Date.now()+60000){gTok=o.t;gExp=o.exp}}catch(e){}}
+function gHash(){const h=location.hash;if(!/access_token=|error=/.test(h))return'';const p=new URLSearchParams(h.slice(1));try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ if(p.get('state')!==sessionStorage.getItem('engst'))return'';
+ if(p.get('access_token')){gTok=p.get('access_token');gExp=Date.now()+((+p.get('expires_in')||3600)-90)*1000;try{localStorage.setItem('engtok',JSON.stringify({t:gTok,exp:gExp}));localStorage.setItem('enggon','1')}catch(e){}return'ok'}
+ try{sessionStorage.setItem('enggfail','1')}catch(e){}GS=p.get('error')==='access_denied'?'Доступ не разрешён. Нажми «Войти через Google» ещё раз.':'Нажми «Войти через Google» в настройках';return'err'}
+function gGo(silent){const st=Math.random().toString(36).slice(2);try{sessionStorage.setItem('engst',st);if(!silent)sessionStorage.setItem('engman','1')}catch(e){}
+ location.href='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:GID(),redirect_uri:location.origin+location.pathname,response_type:'token',scope:GAPI+'/auth/drive.appdata',state:st,prompt:silent?'none':'select_account'}).toString()}
+async function gF(u,o){o=o||{};o.headers=Object.assign({Authorization:'Bearer '+gTok},o.headers||{});const r=await fetch(u,o);if(r.status===401){gTok=null;try{localStorage.removeItem('engtok')}catch(e){}throw new Error('Нужно войти заново')}if(!r.ok)throw new Error('Google Drive: '+r.status);return r}
 async function gPull(){const l=await(await gF(GAPI+"/drive/v3/files?spaces=appDataFolder&q="+encodeURIComponent("name='engdaily.json'")+"&fields=files(id)")).json();if(!l.files.length){gFile=null;return null}gFile=l.files[0].id;return await(await gF(GAPI+'/drive/v3/files/'+gFile+'?alt=media')).json()}
 async function gPush(o){const body=JSON.stringify(o);if(gFile){await gF(GAPI+'/upload/drive/v3/files/'+gFile+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body});return}
  const b='xx'+Date.now();const m=`--${b}\r\nContent-Type: application/json\r\n\r\n{"name":"engdaily.json","parents":["appDataFolder"]}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${b}--`;
@@ -380,7 +385,10 @@ async function gSync(){if(!gTok||Date.now()>gExp)throw new Error('Нужно в�
   if(rem.theme&&!localStorage.getItem('engtheme'))localStorage.setItem('engtheme',rem.theme);applyTheme();loadLocal()}
  await gPush(snap());GS='Синхронизировано '+new Date().toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})}
 function gPushSoon(){if(!gTok||Date.now()>gExp)return;clearTimeout(gT);gT=setTimeout(()=>gPush(snap()).then(()=>{GS='Синхронизировано '+new Date().toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})}).catch(()=>{GS='Не удалось синхронизировать'}),3000)}
-function gStart(){if(GID()&&localStorage.getItem('enggon')){gAuth(true).then(gSync).then(()=>render()).catch(()=>{GS='Нажми «Войти через Google» в настройках'})}}
+function gStart(){const h=gHash();if(!h)gLoadTok();if(!GID())return;
+ if(gTok&&Date.now()<gExp){const man=h==='ok'&&sessionStorage.getItem('engman');try{sessionStorage.removeItem('engman')}catch(e){}GS='Синхронизация…';gSync().then(()=>{if(man)V={view:'cfg'};render()}).catch(e=>{GS='Не удалось: '+e.message;render()})}
+ else if(localStorage.getItem('enggon')&&!sessionStorage.getItem('enggfail')&&!sessionStorage.getItem('engtried')){try{sessionStorage.setItem('engtried','1')}catch(e){}gGo(true)}
+ if(h==='err')render()}
 function exportAll(){save();const days={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('engday_'))days[k]=localStorage.getItem(k)}
  const b=new Blob([JSON.stringify({S:localStorage.getItem('engdaily1'),days,theme:localStorage.getItem('engtheme')})],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='english-daily-backup-'+TODAY()+'.json';document.body.appendChild(a);a.click();a.remove()}
@@ -396,7 +404,6 @@ function cfgView(){const c=CFG(),p=c.provider||'gemini',th=TH();
  <label class="mut">Цвет букв<input id="ti" type="color" value="${esc(th.ink||'#F4F4F5')}"></label><div class="row" style="flex-wrap:wrap;justify-content:flex-start;gap:10px">${sw('setink',INKS)}</div>
  <button class="sec" data-a="thr">Сбросить цвета</button>
  <div class="t" style="margin-top:8px">Аккаунт Google</div><div class="mut">Прогресс хранится в скрытой папке твоего Google Drive и подтягивается на любом устройстве. Client ID уже вписан, просто нажми «Войти».</div>
- <label class="mut">Google Client ID<input id="gid" autocomplete="off" value="${esc(GID())}" placeholder="123-abc.apps.googleusercontent.com"></label>
  <div class="row"><button class="pri" data-a="gin">Войти через Google</button>${localStorage.getItem('enggon')?'<button class="sec" data-a="gout">Выйти</button>':''}</div>
  <div class="mut">${esc(GS||(gTok?'Подключено':'Не подключено'))}</div>
  <div class="t" style="margin-top:8px">Резервная копия</div><div class="mut">Если очистить данные браузера, прогресс пропадёт. Сохрани файл и при необходимости загрузи обратно.</div>
@@ -420,8 +427,8 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  else if(a==='setbg'){setTh('bg',el.dataset.c);render()}else if(a==='setink'){setTh('ink',el.dataset.c);render()}else if(a==='thr'){setTh('bg');setTh('ink');render()}
  else if(a==='exp')exportAll();else if(a==='mist')startQuiz(S.mistakes.slice(0,10),'mist',0);else if(a==='stats'){V={view:'stats'};render()}else if(a==='wall')startReviewAll();
  else if(a==='cfg'){V={view:'cfg'};render()}
- else if(a==='gin'){const v=document.getElementById('gid').value.trim();if(!/\.apps\.googleusercontent\.com$/.test(v)){alert('Вставь Client ID вида ...apps.googleusercontent.com');return}try{localStorage.setItem('enggid',v)}catch(e){}GS='Вход…';render();gAuth(false).then(gSync).then(()=>{V={view:'cfg'};render()}).catch(e=>{GS='Ошибка: '+e.message;V={view:'cfg'};render()})}
- else if(a==='gout'){try{localStorage.removeItem('enggon')}catch(e){}if(gTok&&window.google)try{google.accounts.oauth2.revoke(gTok)}catch(e){}gTok=null;GS='';V={view:'cfg'};render()}
+ else if(a==='gin'){try{sessionStorage.removeItem('enggfail')}catch(e){}gGo(false)}
+ else if(a==='gout'){const t=gTok;try{localStorage.removeItem('enggon');localStorage.removeItem('engtok')}catch(e){}if(t)fetch('https://oauth2.googleapis.com/revoke?token='+t,{method:'POST'}).catch(()=>{});gTok=null;GS='';V={view:'cfg'};render()}
  else if(a==='cfgsave'){const o={provider:document.getElementById('cp').value,key:document.getElementById('ck').value.trim(),model:document.getElementById('cm').value.trim()};try{localStorage.setItem('engcfg',JSON.stringify(o))}catch(e){}V={view:'home'};render()}
  else if(a==='hist'){H=false;T=S.today;V={view:'hist'};render()}
  else if(a==='dayhome'){V={view:'dayhome'};render()}
