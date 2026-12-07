@@ -76,9 +76,10 @@ async function F(u,o){for(let i=0;i<3;i++){const r=await fetch(u,o);if(![429,500
 const GM=['gemini-flash-latest','gemini-flash-lite-latest','gemini-2.5-flash','gemini-2.5-flash-lite'];let gBad={},gGood='',gLast=0;
 const sleep=ms=>new Promise(z=>setTimeout(z,ms));
 const apiErr=(st,tx)=>st===429?(/per ?day|daily/i.test(tx)?'Дневной лимит бесплатных запросов Gemini исчерпан. Продолжи завтра, либо вставь другой ключ в настройках.':'Лимит запросов Gemini на минуту исчерпан. Подожди 1-2 минуты и нажми «Повторить».'):'Ошибка API '+st+': '+tx.slice(0,140);
-async function gemini(c,prompt){const body=JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json',temperature:0.9,maxOutputTokens:8192}});
+let gNT=0;
+async function gemini(c,prompt){const mk=t=>JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:Object.assign({responseMimeType:'application/json',temperature:0.9,maxOutputTokens:8192},t?{thinkingConfig:{thinkingBudget:0}}:{})});
  const list=[...new Set((c.model?[c.model]:[gGood,c.auto,...GM]).filter(Boolean))];let last=null,all404=true;
- const once=async m=>{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(m)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':c.key},body});if(r.ok){gGood=m;return{ok:1,j:await r.json()}}return{st:r.status,tx:await r.text()}};
+ const once=async m=>{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(m)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':c.key},body:mk(!gNT)});if(r.ok){gGood=m;return{ok:1,j:await r.json()}}const tx=await r.text();if(r.status===400&&/thinking/i.test(tx)&&!gNT){gNT=1;return once(m)}return{st:r.status,tx}};
  for(let round=0;round<2;round++){
   for(const m of list){if(round===0&&gBad[m]>Date.now())continue;const x=await once(m);if(x.ok)return x.j;last=x;if(x.st!==404)all404=false;
    if(x.st===429)gBad[m]=Date.now()+(/per ?day|daily/i.test(x.tx)?36e5:6e4);else if(![404,500,503].includes(x.st))break}
@@ -296,7 +297,8 @@ async function wordAct(known){const w=T.words.pool.shift();if(!w)return;
  if(!known){T.words.learned.push(w.w);(T.words.items=T.words.items||[]).push(w)}
  V.show=false;save();
  if(checkDay())V.celebrate=true;
- if(T.words.pool.filter(x=>!x.t).length<2&&!V.busy){render();try{await needWords()}catch(e){if(!T.words.pool.length)V.err=e.message}}
+ if(T.words.pool.filter(x=>!x.t).length<2&&!V.busy){render();try{await once('w'+kid(T),()=>needWords())}catch(e){if(!T.words.pool.length)V.err=e.message}}
+ else if(T.words.pool.filter(x=>!x.t).length<6&&!V.busy)once('w'+kid(T),()=>needWords()).catch(()=>{})
  render()}
 
 function textsView(){
