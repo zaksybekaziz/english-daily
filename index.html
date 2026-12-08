@@ -70,7 +70,8 @@ function fixState(){S=Object.assign({},DEF,S||{});
 function loadLocal(){try{S=JSON.parse(localStorage.getItem('engdaily1')||'null')}catch(e){S=null}fixState()}
 
 const CFG=()=>{try{return JSON.parse(localStorage.getItem('engcfg')||'{}')}catch(e){return{}}};
-const DEFM={gemini:'gemini-flash-latest',openrouter:'google/gemini-2.0-flash-exp:free'};
+const DEFM={gemini:'gemini-flash-latest',openrouter:'google/gemini-2.0-flash-exp:free',deepseek:'deepseek-chat',groq:'llama-3.3-70b-versatile'};
+const OAI={openrouter:'https://openrouter.ai/api/v1/chat/completions',deepseek:'https://api.deepseek.com/chat/completions',groq:'https://api.groq.com/openai/v1/chat/completions'};
 function parseJ(t){t=String(t).replace(/^```(?:json)?\s*|\s*```$/g,'').trim();const i=Math.min(...['[','{'].map(c=>{const k=t.indexOf(c);return k<0?1e9:k}));const j=Math.max(t.lastIndexOf(']'),t.lastIndexOf('}'));return JSON.parse(t.slice(i,j+1))}
 async function F(u,o){for(let i=0;i<3;i++){const r=await fetch(u,o);if(![429,500,503].includes(r.status))return r;await new Promise(z=>setTimeout(z,[3000,6000,10000][i]))}return await fetch(u,o)}
 const GM=['gemini-flash-latest','gemini-flash-lite-latest','gemini-2.5-flash','gemini-2.5-flash-lite'];let gBad={},gGood='',gLast=0;
@@ -96,7 +97,7 @@ async function gen1(prompt){
  const p=c.provider||'gemini',m=c.model||DEFM[p];let r,j,t;
  if(p==='gemini'){j=await gemini(c,prompt);t=j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts.map(x=>x.text).join('')}
  else{
-  r=await F('https://openrouter.ai/api/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.key},body:JSON.stringify({model:m,messages:[{role:'user',content:prompt}],temperature:0.9,max_tokens:8000})});
+  r=await F(OAI[p]||OAI.openrouter,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.key},body:JSON.stringify({model:m,messages:[{role:'user',content:prompt}],temperature:0.9,max_tokens:8000})});
   if(!r.ok)throw new Error(apiErr(r.status,await r.text()));
   j=await r.json();t=j.choices&&j.choices[0]&&j.choices[0].message.content}
  if(!t)throw new Error('Пустой ответ, попробуй ещё раз');
@@ -421,11 +422,11 @@ function exportAll(){save();const days={};for(let i=0;i<localStorage.length;i++)
 function importAll(f){const rd=new FileReader();rd.onload=()=>{try{const o=JSON.parse(rd.result);if(!o.S)throw 0;localStorage.setItem('engdaily1',o.S);Object.entries(o.days||{}).forEach(([k,v])=>localStorage.setItem(k,v));if(o.theme)localStorage.setItem('engtheme',o.theme);applyTheme();loadLocal();V={view:'home'};render();alert('Прогресс загружен')}catch(e){alert('Файл не подходит')}};rd.readAsText(f)}
 function cfgView(){const c=CFG(),p=c.provider||'gemini',th=TH();
  return shell(`<div class="t" style="font-size:22px">Настройки генерации</div><div class="mut">Ключ хранится только на этом устройстве. Слова, тексты и вопросы генерирует выбранный сервис, не Claude.</div>
- <label class="mut">Сервис<select id="cp"><option value="gemini" ${p==='gemini'?'selected':''}>Google Gemini (бесплатный ключ)</option><option value="openrouter" ${p==='openrouter'?'selected':''}>OpenRouter</option></select></label>
+ <label class="mut">Сервис<select id="cp"><option value="gemini" ${p==='gemini'?'selected':''}>Google Gemini (бесплатный ключ)</option><option value="deepseek" ${p==='deepseek'?'selected':''}>DeepSeek</option><option value="groq" ${p==='groq'?'selected':''}>Groq (бесплатно, быстро)</option><option value="openrouter" ${p==='openrouter'?'selected':''}>OpenRouter</option></select></label>
  <label class="mut">API-ключ<input id="ck" type="password" autocomplete="off" value="${esc(c.key||'')}" placeholder="вставь ключ"></label>
  <label class="mut">Проверка ответов ИИ<select id="cv"><option value="texts" ${(c.verify||'texts')==='texts'?'selected':''}>Только тексты (экономно)</option><option value="all" ${c.verify==='all'?'selected':''}>Всё (больше запросов)</option><option value="off" ${c.verify==='off'?'selected':''}>Выключена</option></select></label>
  <label class="mut">Модель (необязательно)<input id="cm" value="${esc(c.model||'')}" placeholder="${esc(DEFM[p])}"></label>
- <div class="mut" style="font-size:13px">Gemini: ключ создаётся бесплатно на aistudio.google.com/apikey. OpenRouter: openrouter.ai/keys.</div>
+ <div class="mut" style="font-size:13px">Gemini: ключ создаётся бесплатно на aistudio.google.com/apikey. DeepSeek: platform.deepseek.com (нужно пополнить от $2, дальше очень дёшево). Groq: console.groq.com/keys (бесплатно). OpenRouter: openrouter.ai/keys.</div>
  <div class="t" style="margin-top:8px">Оформление</div>
  <label class="mut">Цвет фона<input id="tb" type="color" value="${esc(th.bg||'#0F0F12')}"></label><div class="row" style="flex-wrap:wrap;justify-content:flex-start;gap:10px">${sw('setbg',BGS)}</div>
  <label class="mut">Цвет букв<input id="ti" type="color" value="${esc(th.ink||'#F4F4F5')}"></label><div class="row" style="flex-wrap:wrap;justify-content:flex-start;gap:10px">${sw('setink',INKS)}</div>
